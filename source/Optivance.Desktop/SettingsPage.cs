@@ -40,6 +40,9 @@ public sealed class SettingsPage : UserControl
             S.StartHiddenInTray = value;
         });
 
+        Choice(general, "Taille de l’interface", "Agrandit textes, icônes et cartes (pratique sur un écran 2K ou 4K). « Automatique » choisit 125 % sur un grand écran.",
+            [("Automatique", 0), ("100 %", 100), ("115 %", 115), ("125 %", 125), ("150 %", 150)], S.UiScalePercent, value => S.UiScalePercent = value);
+
         var storage = Section("Stockage");
         Toggle(storage, "Utiliser l’analyse rapide (MFT) quand c’est possible", "Disques NTFS entiers, si l’autorisation administrateur a été accordée.", S.PreferFastScan, value => S.PreferFastScan = value);
         Toggle(storage, "Confirmer avant de mettre à la Corbeille", "La suppression définitive (Maj+Suppr) est toujours confirmée.", S.ConfirmDeletion, value => S.ConfirmDeletion = value);

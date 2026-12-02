@@ -69,13 +69,13 @@ internal static class ConfirmDialog
         {
             Owner = owner,
             Title = title,
-            Content = new Border { Child = stack, Background = Brush(0x111418), BorderBrush = Brush(0x2A2F36), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12) },
+            Content = new Border { LayoutTransform = new ScaleTransform(App.UiScale, App.UiScale), Child = stack, Background = Brush(0x111418), BorderBrush = Brush(0x2A2F36), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12) },
             WindowStyle = WindowStyle.None,
             AllowsTransparency = true,
             Background = Brushes.Transparent,
             ResizeMode = ResizeMode.NoResize,
             SizeToContent = SizeToContent.Height,
-            Width = 520,
+            Width = 520 * App.UiScale,
             WindowStartupLocation = owner is null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner,
             ShowInTaskbar = false
         };

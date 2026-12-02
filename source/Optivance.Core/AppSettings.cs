@@ -16,6 +16,12 @@ public sealed class AppSettings
     public bool StartHiddenInTray { get; set; }
     /// <summary>L'entrée du clic droit du Bureau a déjà été ajoutée une fois (premier lancement) : ne plus la rajouter.</summary>
     public bool DesktopMenuOffered { get; set; }
+    /// <summary>Taille de l'interface en % (0 = automatique : 125 % sur un grand écran, sinon 100 %).</summary>
+    public int UiScalePercent { get; set; }
+
+    /// <summary>Facteur d'échelle effectif pour un écran de <paramref name="screenWidthDip"/> unités de large.</summary>
+    public static double ResolveUiScale(int percent, double screenWidthDip) =>
+        percent is >= 100 and <= 200 ? percent / 100.0 : screenWidthDip >= 2400 ? 1.25 : 1.0;
     /// <summary>Vérifier les mises à jour sur GitHub au lancement (au plus une fois par jour).</summary>
     public bool AutoCheckUpdates { get; set; } = true;
     public DateTime? LastUpdateCheckUtc { get; set; }
@@ -108,6 +114,7 @@ public sealed class AppSettings
         AlertCpuCelsius = Math.Clamp(AlertCpuCelsius, 50, 110);
         AlertGpuCelsius = Math.Clamp(AlertGpuCelsius, 50, 110);
         AlertDiskFreePercent = Math.Clamp(AlertDiskFreePercent, 1, 50);
+        UiScalePercent = UiScalePercent is 0 or 100 or 115 or 125 or 150 ? UiScalePercent : 0;
         WidgetToggleHotkey = string.IsNullOrWhiteSpace(WidgetToggleHotkey) ? "Ctrl+Alt+W" : WidgetToggleHotkey.Trim();
         WidgetClickThroughHotkey = string.IsNullOrWhiteSpace(WidgetClickThroughHotkey) ? "Ctrl+Alt+X" : WidgetClickThroughHotkey.Trim();
     }

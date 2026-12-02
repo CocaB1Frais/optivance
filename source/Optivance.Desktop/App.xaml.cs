@@ -23,6 +23,9 @@ public partial class App : Application
     private EventWaitHandle? _showSignal;
 
     public static AppSettings Settings { get; private set; } = new();
+
+    /// <summary>Échelle de l'interface en cours (réglage « Taille de l'interface »).</summary>
+    public static double UiScale => AppSettings.ResolveUiScale(Settings.UiScalePercent, SystemParameters.PrimaryScreenWidth);
     public static HistoryLog History { get; } = new();
 
     protected override async void OnStartup(StartupEventArgs e)

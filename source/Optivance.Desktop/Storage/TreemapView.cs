@@ -99,7 +99,10 @@ internal sealed class CushionTreemapView : FrameworkElement
                 InvalidateVisual();
                 return;
             }
-            var dpi = VisualTreeHelper.GetDpi(this);
+            // Résolution réelle à l'écran : DPI de Windows × taille de l'interface (agrandissement OPTIVANCE),
+            // pour que la carte reste nette quand l'interface est agrandie.
+            var systemDpi = VisualTreeHelper.GetDpi(this);
+            var dpi = new DpiScale(systemDpi.DpiScaleX * App.UiScale, systemDpi.DpiScaleY * App.UiScale);
             var width = Math.Max(1, (int)Math.Round(ActualWidth * dpi.DpiScaleX));
             var height = Math.Max(1, (int)Math.Round(ActualHeight * dpi.DpiScaleY));
             var root = _rootId;

@@ -19,6 +19,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         Window_StateChanged(this, EventArgs.Empty);
+        ApplyUiScale();
         var version = typeof(App).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
             .OfType<System.Reflection.AssemblyInformationalVersionAttribute>().FirstOrDefault()?.InformationalVersion.Split('+')[0];
         VersionText.Text = $"OPTIVANCE {version}";
@@ -58,6 +59,7 @@ public partial class MainWindow : Window
         RegisterHotkeys();
         SettingsPage.SettingsChanged += () =>
         {
+            ApplyUiScale();
             RegisterHotkeys();
             _alerts.ApplySettings();
             _widget?.ApplySettings();
@@ -272,6 +274,23 @@ public partial class MainWindow : Window
         Topmost = true;
         Topmost = false;
         Focus();
+    }
+
+    // ───────────────────────────── Taille de l'interface ─────────────────────────────
+
+    /// <summary>Agrandit toute l'interface (textes, icônes, cartes) selon le réglage « Taille de l'interface ».</summary>
+    private void ApplyUiScale()
+    {
+        var scale = App.UiScale;
+        if (WindowFrame.Child is FrameworkElement root)
+        {
+            root.LayoutTransform = Math.Abs(scale - 1) < 0.001 ? System.Windows.Media.Transform.Identity : new System.Windows.Media.ScaleTransform(scale, scale);
+        }
+        // Zone de déplacement de la fenêtre : même hauteur que la barre de titre agrandie.
+        if (System.Windows.Shell.WindowChrome.GetWindowChrome(this) is { } chrome)
+        {
+            chrome.CaptionHeight = 34 * scale;
+        }
     }
 
     // ───────────────────────────── Mises à jour ─────────────────────────────

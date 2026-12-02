@@ -89,6 +89,13 @@ static List<ScanEntry> Sample() =>
     var owners = frame.Owners.Distinct().ToHashSet();
     Check("treemap : fichiers visibles", owners.Contains(2) && owners.Contains(3));
     Check("treemap : lien secondaire absent", !owners.Contains(4));
+    // Fines séparations noires (option A) : bord droit et bord bas de chaque case.
+    var box = frame.Bounds[2];
+    var right = Math.Clamp((int)Math.Round(box.Right) - 1, 0, frame.Width - 1);
+    var middle = Math.Clamp((int)Math.Round(box.Y + box.Height / 2), 0, frame.Height - 1);
+    var inside = Math.Clamp((int)Math.Round(box.X + box.Width / 2), 0, frame.Width - 1);
+    Check("treemap : séparation au bord de la case", (frame.Pixels[middle * frame.Width + right] & 0xFFFFFF) == CushionTreemap.SeparatorColor);
+    Check("treemap : intérieur de la case coloré", (frame.Pixels[middle * frame.Width + inside] & 0xFFFFFF) != CushionTreemap.SeparatorColor);
     var zArea = frame.Owners.Count(owner => owner == 2);
     Check("treemap : surface ~ poids (z = 2/3)", Math.Abs(zArea / (120.0 * 80) - 2.0 / 3) < 0.08, $"{zArea / (120.0 * 80):P1}");
     Check("treemap : rectangles connus", frame.Bounds.ContainsKey(0) && frame.Bounds.ContainsKey(1));
@@ -501,6 +508,18 @@ static List<ScanEntry> Sample() =>
     Check("cloud : exclu des gros fichiers et doublons", !FileFinder.Matches(tree, 1, new FileFilter()) && FileFinder.Matches(tree, 2, new FileFilter()));
     tree.Remove(1);
     Check("cloud : retiré du dossier après suppression", tree.CloudBytes(0) == 0 && tree.TotalBytes == 10);
+}
+
+{
+    // Taille de l'interface : automatique (125 % sur grand écran) ou choisie.
+    Check("échelle : auto sur écran 2K", AppSettings.ResolveUiScale(0, 2560) == 1.25);
+    Check("échelle : auto sur écran Full HD", AppSettings.ResolveUiScale(0, 1920) == 1.0);
+    Check("échelle : choix manuel", AppSettings.ResolveUiScale(150, 1920) == 1.5 && AppSettings.ResolveUiScale(100, 2560) == 1.0);
+    var scaled = new AppSettings { UiScalePercent = 137 };
+    var file = Path.Combine(Path.GetTempPath(), $"optivance-scale-{Guid.NewGuid():N}.json");
+    scaled.Save(file);
+    Check("échelle : valeur invalide ramenée à automatique", AppSettings.Load(file).UiScalePercent == 0);
+    File.Delete(file);
 }
 
 Console.WriteLine($"{passed} réussis, {failures} échoués");
