@@ -16,6 +16,7 @@ use optivance_engine::protocol::{
 };
 
 const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0000_0400;
+const FILE_FLAG_OPEN_NO_RECALL: u32 = 0x0010_0000;
 const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
 const FILE_READ_ATTRIBUTES: u32 = 0x0080;
 const FILE_SHARE_READ: u32 = 0x0000_0001;
@@ -151,6 +152,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         unique_allocated_bytes: 0,
         hard_link_duplicate: false,
         modified: metadata.last_write_time(),
+        cloud_bytes: 0,
+        unique_cloud_bytes: 0,
     }];
     let mut pending = vec![(root, 0usize)];
     let mut hard_link_identities: HashSet<FileIdentity> = HashSet::new();
@@ -242,14 +245,22 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                     unique_allocated_bytes: 0,
                     hard_link_duplicate: false,
                     modified: child_metadata.last_write_time(),
+                    cloud_bytes: 0,
+                    unique_cloud_bytes: 0,
                 });
                 counters.directories += 1;
                 child_directories.push((child_path, index));
             } else if child_metadata.is_file() {
-                let logical_bytes = child_metadata.len();
+                let full_bytes = child_metadata.len();
                 profile.file_information_lookups += 1;
                 let file_information_started = Instant::now();
-                let details = get_file_details(&child_path, logical_bytes);
+                let details = get_file_details(&child_path, full_bytes);
+                // Fichier cloud « à la demande » : seule la partie réellement stockée compte.
+                let (logical_bytes, cloud_bytes) = if optivance_engine::cloud::has_cloud_attributes(child_metadata.file_attributes()) {
+                    optivance_engine::cloud::split(full_bytes, details.allocation_size)
+                } else {
+                    (full_bytes, 0)
+                };
                 profile.file_information_ns += file_information_started.elapsed().as_nanos();
                 let hard_link_duplicate = match details.identity {
                     Some(identity) => !hard_link_identities.insert(identity),
@@ -277,6 +288,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                     unique_allocated_bytes: if hard_link_duplicate { 0 } else { details.allocation_size },
                     hard_link_duplicate,
                     modified: child_metadata.last_write_time(),
+                    cloud_bytes,
+                    unique_cloud_bytes: if hard_link_duplicate { 0 } else { cloud_bytes },
                 });
                 counters.files += 1;
                 if !hard_link_duplicate {
@@ -339,7 +352,8 @@ fn get_file_details(path: &Path, logical_bytes: u64) -> FileDetails {
             FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
             std::ptr::null_mut(),
             OPEN_EXISTING,
-            FILE_FLAG_BACKUP_SEMANTICS,
+            // OPEN_NO_RECALL : ne jamais déclencher le téléchargement d'un fichier cloud.
+            FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_NO_RECALL,
             std::ptr::null_mut(),
         )
     };

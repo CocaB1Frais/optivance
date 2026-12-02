@@ -110,7 +110,7 @@ mod tests {
     }
 
     fn sizes(entries: &[(u128, u32)]) -> HashMap<u128, FileSizes> {
-        entries.iter().map(|&(id, links)| (id, FileSizes { logical: 1, allocated: 1, links })).collect()
+        entries.iter().map(|&(id, links)| (id, FileSizes { logical: 1, allocated: 1, links, online: 0 })).collect()
     }
 
     fn tree() -> Vec<UsnRecord> {

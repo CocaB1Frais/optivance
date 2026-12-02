@@ -486,5 +486,22 @@ static List<ScanEntry> Sample() =>
     Check("maj : empreinte lue", UpdateRules.ParseSha256($"{sha.ToUpperInvariant()}  OPTIVANCE.exe\n") == sha && UpdateRules.ParseSha256("pas une empreinte") is null);
 }
 
+{
+    // Fichiers cloud « à la demande » : taille réellement stockée, partie en ligne à part, jamais comparés.
+    // R/ (dossier, 10 o comptés, 5000 en ligne) → photo.jpg (cloud : 0 o stocké, 5000 en ligne), doc.txt (10 o)
+    List<ScanEntry> entries =
+    [
+        new(0, -1, 1, 2, true, "R", 10, 4096, false, 0, 5000),
+        new(1, 0, 0, 0, false, "photo.jpg", 0, 0, false, 0, 5000),
+        new(2, 0, 0, 0, false, "doc.txt", 10, 4096, false, 0, 0),
+    ];
+    var tree = new StorageTree(@"C:\", entries);
+    Check("cloud : total = stocké seulement", tree.TotalBytes == 10, tree.TotalBytes.ToString());
+    Check("cloud : partie en ligne connue", tree.CloudBytes(0) == 5000 && tree.CloudBytes(1) == 5000 && tree.IsCloud(1) && !tree.IsCloud(2) && !tree.IsCloud(0));
+    Check("cloud : exclu des gros fichiers et doublons", !FileFinder.Matches(tree, 1, new FileFilter()) && FileFinder.Matches(tree, 2, new FileFilter()));
+    tree.Remove(1);
+    Check("cloud : retiré du dossier après suppression", tree.CloudBytes(0) == 0 && tree.TotalBytes == 10);
+}
+
 Console.WriteLine($"{passed} réussis, {failures} échoués");
 return failures == 0 ? 0 : 1;

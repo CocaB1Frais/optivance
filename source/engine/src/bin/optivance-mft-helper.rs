@@ -1,4 +1,4 @@
-﻿//! Helper MFT d'OPTIVANCE (D-06), lancé avec élévation UAC à chaque analyse MFT.
+//! Helper MFT d'OPTIVANCE (D-06), lancé avec élévation UAC à chaque analyse MFT.
 //!
 //! - N'accepte qu'une lettre de volume et un nom de pipe au format de l'application.
 //! - Vérifie que le volume est NTFS et l'ouvre en lecture seule.
@@ -301,7 +301,7 @@ fn scan_raw(channel: &mut Channel, volume: &File, letter: char) -> Outcome {
     let record_count = records.len();
     let (sizes, tags, modified) = (raw.sizes, raw.reparse_tags, raw.modified);
     let collected = collect(&mut records, |file_id, want_tag| {
-        let sizes = sizes.get(&file_id).copied().unwrap_or(FileSizes { logical: 0, allocated: 0, links: 1 });
+        let sizes = sizes.get(&file_id).copied().unwrap_or(FileSizes { logical: 0, allocated: 0, links: 1, online: 0 });
         let reparse_tag = if want_tag { tags.get(&file_id).copied() } else { None };
         Ok::<_, ()>(FileInfo { sizes, reparse_tag })
     });
@@ -495,6 +495,8 @@ fn send_interrupted_root(channel: &mut Channel, root_name: &str) -> Result<(), B
         unique_allocated_bytes: 0,
         hard_link_duplicate: false,
         modified: 0,
+        cloud_bytes: 0,
+        unique_cloud_bytes: 0,
     };
     let entries = [root];
     send_entries(&mut channel.writer, &mut channel.profile, &entries, &channel.cancelled, &mut channel.commands)?;

@@ -29,7 +29,9 @@ public readonly record struct ScanEntry(
     ulong LogicalBytes,
     ulong AllocatedBytes,
     bool IsHardLinkDuplicate,
-    long Modified = 0);
+    long Modified = 0,
+    /// <summary>Fichier cloud « à la demande » : partie restée en ligne, non comptée dans les tailles (dossier : total du sous-arbre).</summary>
+    ulong CloudBytes = 0);
 
 /// <summary>Méthode d'analyse réellement utilisée.</summary>
 public static class ScanMethods

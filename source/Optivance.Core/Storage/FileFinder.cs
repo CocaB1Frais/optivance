@@ -35,7 +35,8 @@ public static class FileFinder
 
     public static bool Matches(StorageTree tree, int id, FileFilter filter)
     {
-        if (id <= 0 || tree.IsDirectory(id) || tree.IsDeleted(id) || tree.IsDuplicate(id) || tree.Size(id) < filter.MinimumBytes)
+        // Fichiers cloud « à la demande » exclus : les lire pour comparer leur contenu les téléchargerait.
+        if (id <= 0 || tree.IsDirectory(id) || tree.IsDeleted(id) || tree.IsDuplicate(id) || tree.IsCloud(id) || tree.Size(id) < filter.MinimumBytes)
         {
             return false;
         }

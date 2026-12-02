@@ -44,6 +44,10 @@ pub struct Entry {
     pub hard_link_duplicate: bool,
     /// Dernière modification (FILETIME UTC) ; 0 si inconnue.
     pub modified: u64,
+    /// Fichier cloud : partie restée en ligne (non comptée dans les tailles) ; 0 sinon.
+    pub cloud_bytes: u64,
+    /// Dossier : somme des parties en ligne uniques du sous-arbre.
+    pub unique_cloud_bytes: u64,
 }
 
 pub struct Counters {
@@ -78,6 +82,8 @@ pub fn aggregate_unique_sizes(entries: &mut [Entry]) {
             let allocated = entries[index].unique_allocated_bytes;
             entries[parent].unique_logical_bytes = entries[parent].unique_logical_bytes.saturating_add(logical);
             entries[parent].unique_allocated_bytes = entries[parent].unique_allocated_bytes.saturating_add(allocated);
+            let cloud = entries[index].unique_cloud_bytes;
+            entries[parent].unique_cloud_bytes = entries[parent].unique_cloud_bytes.saturating_add(cloud);
         }
     }
 }
@@ -229,7 +235,8 @@ pub fn serialize_results(batch: &[Entry], batch_start: usize) -> String {
         push_json_string(&mut message, &entry.name);
         let logical = if entry.is_directory { entry.unique_logical_bytes } else { entry.logical_bytes };
         let allocated = if entry.is_directory { entry.unique_allocated_bytes } else { entry.allocated_bytes };
-        let _ = write!(message, ",{logical},{allocated},{},{}]", u8::from(entry.hard_link_duplicate), entry.modified);
+        let cloud = if entry.is_directory { entry.unique_cloud_bytes } else { entry.cloud_bytes };
+        let _ = write!(message, ",{logical},{allocated},{},{},{cloud}]", u8::from(entry.hard_link_duplicate), entry.modified);
     }
     message.push_str("]}");
     message
@@ -320,6 +327,8 @@ mod tests {
             unique_allocated_bytes: if duplicate { 0 } else { allocated },
             hard_link_duplicate: duplicate,
             modified: 0,
+            cloud_bytes: 0,
+            unique_cloud_bytes: 0,
         }
     }
 
@@ -339,13 +348,16 @@ mod tests {
         root.unique_allocated_bytes = 4096;
         let mut file = entry("a\"b", 0, false, 10, 4096, true);
         file.modified = 133_456_789_012_345_678;
+        // Partie en ligne d'un fichier cloud (10e champ) ; pour un dossier, total unique du sous-arbre.
+        file.cloud_bytes = 5000;
+        root.unique_cloud_bytes = 5000;
         let batch = [root, file];
         // [parentId, childStart, childCount, dossier, nom, logique, alloué, doublon, modifié(FILETIME)]
         assert_eq!(
             serialize_results(&batch, 7),
             "{\"v\":3,\"type\":\"results\",\"start\":7,\"entries\":[\
-             [-1,1,1,1,\"R\",10,4096,0,0],\
-             [0,0,0,0,\"a\\\"b\",10,4096,1,133456789012345678]]}"
+             [-1,1,1,1,\"R\",10,4096,0,0,5000],\
+             [0,0,0,0,\"a\\\"b\",10,4096,1,133456789012345678,5000]]}"
         );
     }
 
