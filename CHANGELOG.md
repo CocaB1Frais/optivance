@@ -1,5 +1,13 @@
 ﻿# Journal des versions
 
+## 1.3.0 — 2026-12-02
+
+- **Nouveau look « Graphite »** : interface sombre premium et minimaliste, accent menthe, boutons principaux blancs.
+- **Mise à jour dans l'application** : un bandeau en haut de la fenêtre annonce la nouvelle version ; « Mettre à jour » la télécharge, la vérifie et redémarre OPTIVANCE.
+- **Fichiers cloud à la demande** (OneDrive, Google Drive, Dropbox…) : seule la place réellement occupée sur le disque est comptée ; la partie restée en ligne est affichée à part (☁) et n'est jamais téléchargée pendant l'analyse.
+- **Taille de l'interface** : 125 % automatiquement sur les grands écrans (2K, 4K), réglable dans Paramètres › Général (100 à 150 %).
+- **Carte des dossiers** : fines séparations entre les cases pour mieux les distinguer.
+
 ## 1.2.0 — 2026-11-14
 
 - **Mise à jour intégrée** : OPTIVANCE vérifie s'il existe une nouvelle version (au plus une fois par jour, désactivable dans Paramètres › À propos) et la propose ; un clic suffit pour la télécharger, la vérifier (empreinte SHA-256) et redémarrer, sans repasser par GitHub. Paramètres et historique conservés.

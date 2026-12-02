@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -335,7 +335,8 @@ public partial class StoragePage : UserControl
         TotalText.Text = StorageFormat.Bytes(tree.TotalBytes);
         TotalDetailText.Text = $"{StorageFormat.Bytes(tree.TotalAllocated)} alloués sur le disque";
         FilesText.Text = StorageFormat.Count(tree.Files(0));
-        FilesDetailText.Text = $"{StorageFormat.Count(tree.Extensions.Count(e => e.Files > 0))} types de fichiers";
+        FilesDetailText.Text = $"{StorageFormat.Count(tree.Extensions.Count(e => e.Files > 0))} types de fichiers"
+            + (tree.CloudBytes(0) > 0 ? $" · ☁ {StorageFormat.Bytes(tree.CloudBytes(0))} dans le cloud (non comptés)" : "");
         FoldersText.Text = StorageFormat.Count(tree.Folders(0));
         FoldersDetailText.Text = isDrive ? tree.RootPath : Path.GetFileName(tree.RootPath.TrimEnd('\\'));
         DurationText.Text = StorageFormat.Duration(_summary.Elapsed);
@@ -368,6 +369,11 @@ public partial class StoragePage : UserControl
         {
             notice = "Analyse interrompue : les résultats affichés sont incomplets.";
         }
+        else if (notice is null && _tree is { } tree && ExceedsUsedSpace(tree))
+        {
+            // Garde-fou pour les services cloud non reconnus : un disque ne peut pas contenir plus que son espace occupé.
+            notice = "La taille analysée dépasse l’espace réellement occupé sur ce disque : certains fichiers sont probablement « à la demande » dans un service cloud ou sur un lecteur virtuel, et ne sont pas réellement stockés ici.";
+        }
         else if (notice is null && _summary.Method == ScanMethods.Classic && _summary.Warnings > 0)
         {
             notice = $"{StorageFormat.Count(_summary.Warnings)} élément(s) inaccessible(s) ou ignoré(s) (droits, liens). L’analyse rapide (MFT) lit tout le disque.";
@@ -377,6 +383,21 @@ public partial class StoragePage : UserControl
     }
 
     private void HideNotice_Click(object sender, RoutedEventArgs e) => NoticeBar.Visibility = Visibility.Collapsed;
+
+    /// <summary>Taille analysée nettement supérieure à l'espace occupé du volume (marge de 5 %).</summary>
+    private static bool ExceedsUsedSpace(StorageTree tree)
+    {
+        try
+        {
+            var drive = new DriveInfo(tree.RootPath);
+            var used = (ulong)Math.Max(0, drive.TotalSize - drive.TotalFreeSpace);
+            return used > 0 && tree.TotalBytes > used + used / 20;
+        }
+        catch (Exception exception) when (exception is IOException or ArgumentException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
 
     private static string MethodLabel(string method) => method switch
     {
@@ -407,7 +428,7 @@ public partial class StoragePage : UserControl
             return DirectoryColor;
         }
         var color = _extensionColors[extension];
-        return _extensionFilter is { } filter && filter != extension ? Blend(color, 0x20242C, 0.82) : color;
+        return _extensionFilter is { } filter && filter != extension ? Blend(color, 0x15181D, 0.82) : color;
     }
 
     private static int Blend(int rgb, int with, double amount)
@@ -911,6 +932,10 @@ public partial class StoragePage : UserControl
         if (tree.IsDuplicate(id))
         {
             details.Add(("Remarque", "Lien physique supplémentaire : le supprimer ne libère pas d’espace."));
+        }
+        if (tree.CloudBytes(id) > 0)
+        {
+            details.Add(("Cloud", $"Contient des fichiers synchronisés ({StorageFormat.Bytes(tree.CloudBytes(id))} en ligne) : les supprimer ici les supprime aussi du cloud et de vos autres appareils, selon le service."));
         }
         // La suppression définitive est toujours confirmée ; la Corbeille selon les paramètres.
         var confirmed = permanent

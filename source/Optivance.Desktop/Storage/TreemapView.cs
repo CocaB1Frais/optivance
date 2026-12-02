@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -14,8 +14,8 @@ namespace Optivance.Desktop.Storage;
 internal sealed class CushionTreemapView : FrameworkElement
 {
     private static readonly Pen SelectionOuter = Freeze(new Pen(Brushes.White, 2));
-    private static readonly Pen SelectionInner = Freeze(new Pen(new SolidColorBrush(Color.FromRgb(16, 19, 26)), 1));
-    private static readonly Brush Background = Freeze(new SolidColorBrush(Color.FromRgb(20, 23, 30)));
+    private static readonly Pen SelectionInner = Freeze(new Pen(new SolidColorBrush(Color.FromRgb(11, 13, 16)), 1));
+    private static readonly Brush Background = Freeze(new SolidColorBrush(Color.FromRgb(15, 18, 21)));
 
     private StorageTree? _tree;
     /// <summary>Arbre qui a produit `_frame` : l'image et ses identifiants ne sont jamais lus avec un autre arbre.</summary>
@@ -99,7 +99,10 @@ internal sealed class CushionTreemapView : FrameworkElement
                 InvalidateVisual();
                 return;
             }
-            var dpi = VisualTreeHelper.GetDpi(this);
+            // Résolution réelle à l'écran : DPI de Windows × taille de l'interface (agrandissement OPTIVANCE),
+            // pour que la carte reste nette quand l'interface est agrandie.
+            var systemDpi = VisualTreeHelper.GetDpi(this);
+            var dpi = new DpiScale(systemDpi.DpiScaleX * App.UiScale, systemDpi.DpiScaleY * App.UiScale);
             var width = Math.Max(1, (int)Math.Round(ActualWidth * dpi.DpiScaleX));
             var height = Math.Max(1, (int)Math.Round(ActualHeight * dpi.DpiScaleY));
             var root = _rootId;

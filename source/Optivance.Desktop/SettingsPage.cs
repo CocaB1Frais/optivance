@@ -27,7 +27,7 @@ public sealed class SettingsPage : UserControl
 
     private void Build()
     {
-        _content.Children.Add(new TextBlock { Text = "Paramètres", FontSize = 22, FontWeight = FontWeights.SemiBold });
+        _content.Children.Add(new TextBlock { Text = "Paramètres", FontSize = 28, FontWeight = FontWeights.SemiBold });
         _content.Children.Add(new TextBlock { Text = "Tout reste sur ce PC ; les changements sont appliqués et enregistrés immédiatement.", Foreground = Muted, Margin = new Thickness(1, 3, 0, 18) });
 
         var general = Section("Général");
@@ -39,6 +39,9 @@ public sealed class SettingsPage : UserControl
             S.StartWithWindows = value;
             S.StartHiddenInTray = value;
         });
+
+        Choice(general, "Taille de l’interface", "Agrandit textes, icônes et cartes (pratique sur un écran 2K ou 4K). « Automatique » choisit 125 % sur un grand écran.",
+            [("Automatique", 0), ("100 %", 100), ("115 %", 115), ("125 %", 125), ("150 %", 150)], S.UiScalePercent, value => S.UiScalePercent = value);
 
         var storage = Section("Stockage");
         Toggle(storage, "Utiliser l’analyse rapide (MFT) quand c’est possible", "Disques NTFS entiers, si l’autorisation administrateur a été accordée.", S.PreferFastScan, value => S.PreferFastScan = value);
@@ -152,7 +155,7 @@ public sealed class SettingsPage : UserControl
         grid.Children.Add(control);
         if (section.Children.Count > 0)
         {
-            section.Children.Add(new Border { Height = 1, Background = new SolidColorBrush(Color.FromRgb(0x22, 0x2A, 0x36)) });
+            section.Children.Add(new Border { Height = 1, Background = new SolidColorBrush(Color.FromRgb(0x1A, 0x1D, 0x22)) });
         }
         section.Children.Add(grid);
         return grid;

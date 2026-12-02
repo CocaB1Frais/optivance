@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.IO;
@@ -16,6 +16,7 @@ internal static class Glyphs
     public const string ChevronRight = "";
     public const string ChevronDown = "";
     public const string Link = "";
+    public const string Cloud = "\uE753";
 }
 
 internal static class Palette
@@ -52,8 +53,9 @@ internal sealed class TreeRow : INotifyPropertyChanged
         IsDirectory = tree.IsDirectory(id);
         IsDuplicate = tree.IsDuplicate(id);
         HasChildren = tree.HasChildren(id);
-        Name = id == 0 ? tree.RootPath : tree.Name(id);
-        Glyph = id == 0 ? Glyphs.Drive : IsDirectory ? Glyphs.Folder : IsDuplicate ? Glyphs.Link : Glyphs.File;
+        var cloud = tree.CloudBytes(id);
+        Name = (id == 0 ? tree.RootPath : tree.Name(id)) + (cloud > 0 ? $"   ☁ {StorageFormat.Bytes(cloud)} dans le cloud" : "");
+        Glyph = id == 0 ? Glyphs.Drive : IsDirectory ? Glyphs.Folder : IsDuplicate ? Glyphs.Link : tree.IsCloud(id) ? Glyphs.Cloud : Glyphs.File;
         GlyphBrush = IsDirectory ? Palette.FolderBrush : Palette.Brush(colorOf(id));
         SizeText = StorageFormat.Bytes(tree.Size(id));
         AllocatedText = StorageFormat.Bytes(tree.Allocated(id));
@@ -62,7 +64,9 @@ internal sealed class TreeRow : INotifyPropertyChanged
         FoldersText = IsDirectory ? StorageFormat.Count(tree.Folders(id)) : "";
         ModifiedText = StorageFormat.Date(tree.Modified(id));
         PercentText = StorageFormat.Percent(Fraction);
-        ToolTip = IsDuplicate ? "Lien physique supplémentaire : la taille est déjà comptée ailleurs." : null;
+        ToolTip = IsDuplicate ? "Lien physique supplémentaire : la taille est déjà comptée ailleurs."
+            : cloud > 0 ? $"Fichiers « à la demande » d’un service cloud (OneDrive, Google Drive, Dropbox…) : {StorageFormat.Bytes(cloud)} restent en ligne et ne sont pas comptés ; seule la place réellement occupée sur ce disque l’est."
+            : null;
     }
 
     public int Id { get; }
@@ -154,9 +158,9 @@ internal sealed class FileRow
     public FileRow(StorageTree tree, int id, Func<int, int> colorOf)
     {
         Id = id;
-        Name = tree.Name(id);
+        Name = tree.Name(id) + (tree.IsCloud(id) ? $"   ☁ {StorageFormat.Bytes(tree.CloudBytes(id))} dans le cloud" : "");
         GlyphBrush = Palette.Brush(colorOf(id));
-        Glyph = tree.IsDuplicate(id) ? Glyphs.Link : Glyphs.File;
+        Glyph = tree.IsDuplicate(id) ? Glyphs.Link : tree.IsCloud(id) ? Glyphs.Cloud : Glyphs.File;
         SizeText = StorageFormat.Bytes(tree.Size(id));
         AllocatedText = StorageFormat.Bytes(tree.Allocated(id));
         ModifiedText = StorageFormat.Date(tree.Modified(id));

@@ -89,6 +89,13 @@ static List<ScanEntry> Sample() =>
     var owners = frame.Owners.Distinct().ToHashSet();
     Check("treemap : fichiers visibles", owners.Contains(2) && owners.Contains(3));
     Check("treemap : lien secondaire absent", !owners.Contains(4));
+    // Fines séparations noires (option A) : bord droit et bord bas de chaque case.
+    var box = frame.Bounds[2];
+    var right = Math.Clamp((int)Math.Round(box.Right) - 1, 0, frame.Width - 1);
+    var middle = Math.Clamp((int)Math.Round(box.Y + box.Height / 2), 0, frame.Height - 1);
+    var inside = Math.Clamp((int)Math.Round(box.X + box.Width / 2), 0, frame.Width - 1);
+    Check("treemap : séparation au bord de la case", (frame.Pixels[middle * frame.Width + right] & 0xFFFFFF) == CushionTreemap.SeparatorColor);
+    Check("treemap : intérieur de la case coloré", (frame.Pixels[middle * frame.Width + inside] & 0xFFFFFF) != CushionTreemap.SeparatorColor);
     var zArea = frame.Owners.Count(owner => owner == 2);
     Check("treemap : surface ~ poids (z = 2/3)", Math.Abs(zArea / (120.0 * 80) - 2.0 / 3) < 0.08, $"{zArea / (120.0 * 80):P1}");
     Check("treemap : rectangles connus", frame.Bounds.ContainsKey(0) && frame.Bounds.ContainsKey(1));
@@ -484,6 +491,35 @@ static List<ScanEntry> Sample() =>
     Check("maj : vérification une fois par jour", UpdateRules.CheckDue(null, now) && !UpdateRules.CheckDue(now.AddHours(-3), now) && UpdateRules.CheckDue(now.AddHours(-25), now) && UpdateRules.CheckDue(now.AddDays(2), now));
     var sha = new string('a', 64);
     Check("maj : empreinte lue", UpdateRules.ParseSha256($"{sha.ToUpperInvariant()}  OPTIVANCE.exe\n") == sha && UpdateRules.ParseSha256("pas une empreinte") is null);
+}
+
+{
+    // Fichiers cloud « à la demande » : taille réellement stockée, partie en ligne à part, jamais comparés.
+    // R/ (dossier, 10 o comptés, 5000 en ligne) → photo.jpg (cloud : 0 o stocké, 5000 en ligne), doc.txt (10 o)
+    List<ScanEntry> entries =
+    [
+        new(0, -1, 1, 2, true, "R", 10, 4096, false, 0, 5000),
+        new(1, 0, 0, 0, false, "photo.jpg", 0, 0, false, 0, 5000),
+        new(2, 0, 0, 0, false, "doc.txt", 10, 4096, false, 0, 0),
+    ];
+    var tree = new StorageTree(@"C:\", entries);
+    Check("cloud : total = stocké seulement", tree.TotalBytes == 10, tree.TotalBytes.ToString());
+    Check("cloud : partie en ligne connue", tree.CloudBytes(0) == 5000 && tree.CloudBytes(1) == 5000 && tree.IsCloud(1) && !tree.IsCloud(2) && !tree.IsCloud(0));
+    Check("cloud : exclu des gros fichiers et doublons", !FileFinder.Matches(tree, 1, new FileFilter()) && FileFinder.Matches(tree, 2, new FileFilter()));
+    tree.Remove(1);
+    Check("cloud : retiré du dossier après suppression", tree.CloudBytes(0) == 0 && tree.TotalBytes == 10);
+}
+
+{
+    // Taille de l'interface : automatique (125 % sur grand écran) ou choisie.
+    Check("échelle : auto sur écran 2K", AppSettings.ResolveUiScale(0, 2560) == 1.25);
+    Check("échelle : auto sur écran Full HD", AppSettings.ResolveUiScale(0, 1920) == 1.0);
+    Check("échelle : choix manuel", AppSettings.ResolveUiScale(150, 1920) == 1.5 && AppSettings.ResolveUiScale(100, 2560) == 1.0);
+    var scaled = new AppSettings { UiScalePercent = 137 };
+    var file = Path.Combine(Path.GetTempPath(), $"optivance-scale-{Guid.NewGuid():N}.json");
+    scaled.Save(file);
+    Check("échelle : valeur invalide ramenée à automatique", AppSettings.Load(file).UiScalePercent == 0);
+    File.Delete(file);
 }
 
 Console.WriteLine($"{passed} réussis, {failures} échoués");

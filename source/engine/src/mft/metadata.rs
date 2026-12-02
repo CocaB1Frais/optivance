@@ -76,7 +76,14 @@ pub fn collect<E>(records: &mut [UsnRecord], mut query: impl FnMut(u128, bool) -
             followed.insert(record.file_id);
         }
         if !is_directory {
-            collected.sizes.insert(record.file_id, info.sizes);
+            let mut sizes = info.sizes;
+            // Fichier cloud « à la demande » : seule la partie réellement stockée compte.
+            if info.reparse_tag.is_some_and(crate::cloud::is_cloud_tag) {
+                let (stored, online) = crate::cloud::split(sizes.logical, sizes.allocated);
+                sizes.logical = stored;
+                sizes.online = online;
+            }
+            collected.sizes.insert(record.file_id, sizes);
         }
     }
 
@@ -102,7 +109,21 @@ mod tests {
     }
 
     fn info(logical: u64, tag: Option<u32>) -> FileInfo {
-        FileInfo { sizes: FileSizes { logical, allocated: logical, links: 1 }, reparse_tag: tag }
+        FileInfo { sizes: FileSizes { logical, allocated: logical, links: 1, online: 0 }, reparse_tag: tag }
+    }
+
+    #[test]
+    fn cloud_placeholders_count_only_what_is_stored() {
+        // 30 : resté dans le cloud (rien d'alloué) ; 31 : conservé sur l'appareil ; 32 : WOF (compressé, pas cloud).
+        let mut records = vec![rec(30, FILE | REPARSE), rec(31, FILE | REPARSE), rec(32, FILE | REPARSE)];
+        let collected = collect(&mut records, |id, _| {
+            let (allocated, tag) = match id { 30 => (0, 0x9000_001A), 31 => (8192, 0x9000_101A), _ => (100, TAG_WOF) };
+            Ok::<_, ()>(FileInfo { sizes: FileSizes { logical: 5000, allocated, links: 1, online: 0 }, reparse_tag: Some(tag) })
+        });
+        let size = |id: u128| collected.sizes.get(&id).map(|s| (s.logical, s.online));
+        assert_eq!(size(30), Some((0, 5000)), "dans le cloud : rien compté, 5000 en ligne");
+        assert_eq!(size(31), Some((5000, 0)), "conservé sur l'appareil : compté normalement");
+        assert_eq!(size(32), Some((5000, 0)), "fichier compressé : non concerné");
     }
 
     #[test]

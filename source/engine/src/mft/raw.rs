@@ -510,7 +510,7 @@ impl Collector {
                 // Fichier compressé par Windows : les données occupent le flux WofCompressedData.
                 let compressed = if node.reparse_tag == Some(REPARSE_TAG_WOF) { node.wof_allocated.unwrap_or(0) } else { 0 };
                 let allocated = data.allocated.saturating_add(compressed);
-                output.sizes.insert(file_id, FileSizes { logical: data.logical, allocated, links });
+                output.sizes.insert(file_id, FileSizes { logical: data.logical, allocated, links, online: 0 });
             }
             if let Some(tag) = node.reparse_tag {
                 output.reparse_tags.insert(file_id, tag);
@@ -1098,7 +1098,7 @@ mod tests {
         collector.feed(parsed_state(root_record(), 5));
         collector.feed(parsed_state(wof_file(70), 70));
         let output = collector.finish();
-        assert_eq!(output.sizes.get(&(70u128 | (1u128 << 48))), Some(&FileSizes { logical: 360_448, allocated: 225_280, links: 1 }));
+        assert_eq!(output.sizes.get(&(70u128 | (1u128 << 48))), Some(&FileSizes { logical: 360_448, allocated: 225_280, links: 1, online: 0 }));
     }
 
     fn parsed_state(mut bytes: Vec<u8>, number: u64) -> RecordState {
@@ -1168,7 +1168,7 @@ mod tests {
         let mut names: Vec<_> = output.records.iter().filter(|r| r.file_id == id).map(|r| r.name.as_str()).collect();
         names.sort_unstable();
         assert_eq!(names, ["alias.bin", "original.bin"]);
-        assert_eq!(output.sizes.get(&id), Some(&FileSizes { logical: 300, allocated: 4096, links: 2 }));
+        assert_eq!(output.sizes.get(&id), Some(&FileSizes { logical: 300, allocated: 4096, links: 2, online: 0 }));
         assert_eq!(output.modified.get(&id), Some(&99));
         assert_eq!(output.root_id, 5 | (5 << 48));
         let root = output.records.iter().find(|r| r.file_id == output.root_id).unwrap();

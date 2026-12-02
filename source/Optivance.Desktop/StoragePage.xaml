@@ -11,7 +11,7 @@
         <StackPanel>
           <TextBlock Text="{Binding Label}" FontWeight="SemiBold" />
           <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
-            <Border Width="120" Height="5" CornerRadius="2.5" Background="#2A3240" VerticalAlignment="Center">
+            <Border Width="120" Height="5" CornerRadius="2.5" Background="#2A2F36" VerticalAlignment="Center">
               <Border HorizontalAlignment="Left" Width="{Binding BarWidth}" CornerRadius="2.5" Background="{StaticResource AccentBrush}" />
             </Border>
             <TextBlock Text="{Binding Detail}" FontSize="10.5" Foreground="{StaticResource MutedTextBrush}" Margin="8,0,0,0" />
@@ -41,7 +41,7 @@
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
       <StackPanel VerticalAlignment="Center" Margin="0,0,22,0">
-        <TextBlock Text="Stockage" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="Stockage" FontSize="28" FontWeight="SemiBold" />
         <TextBlock Text="Ce qui occupe vos disques, fichier par fichier" FontSize="11" Foreground="{StaticResource MutedTextBrush}" Margin="1,2,0,0" />
       </StackPanel>
       <ComboBox x:Name="DriveSelector" Grid.Column="1" MinWidth="330" Height="50" VerticalAlignment="Center"
@@ -50,7 +50,7 @@
         <Button x:Name="ScanButton" Style="{StaticResource AccentButton}" Click="ScanButton_Click" ToolTip="Analyse rapide par la MFT (autorisation Windows à chaque analyse) — F5">
           <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" Margin="0,0,8,0" />
-            <TextBlock Text="Analyser" Foreground="#F4FFFA" FontWeight="SemiBold" />
+            <TextBlock Text="Analyser" Foreground="#0B0D10" FontWeight="SemiBold" />
           </StackPanel>
         </Button>
         <Button x:Name="FolderButton" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="FolderButton_Click" ToolTip="Analyser un dossier précis (analyse standard)">
@@ -73,7 +73,7 @@
           </StackPanel>
         </Button>
       </StackPanel>
-      <Border x:Name="MethodBadge" Grid.Column="4" CornerRadius="12" Padding="12,5" VerticalAlignment="Center" Background="#1C2B27" BorderBrush="#2E5C4B" BorderThickness="1" Visibility="Collapsed">
+      <Border x:Name="MethodBadge" Grid.Column="4" CornerRadius="12" Padding="12,5" VerticalAlignment="Center" Background="#13201B" BorderBrush="#2B5446" BorderThickness="1" Visibility="Collapsed">
         <StackPanel Orientation="Horizontal">
           <TextBlock x:Name="MethodIcon" Text="&#xE945;" Style="{StaticResource Icon}" Foreground="{StaticResource AccentBrush}" Margin="0,0,7,0" />
           <TextBlock x:Name="MethodText" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" />
@@ -96,7 +96,7 @@
         <StackPanel>
           <TextBlock Text="ESPACE DU DISQUE" Style="{StaticResource Caption}" />
           <TextBlock x:Name="DiskUsedText" FontSize="19" FontWeight="SemiBold" Margin="0,4,0,0" />
-          <Border Height="6" CornerRadius="3" Background="#2A3240" Margin="0,7,0,0">
+          <Border Height="6" CornerRadius="3" Background="#2A2F36" Margin="0,7,0,0">
             <Border x:Name="DiskUsedBar" HorizontalAlignment="Left" CornerRadius="3" Background="{StaticResource AccentBrush}" />
           </Border>
           <TextBlock x:Name="DiskDetailText" FontSize="10.5" Foreground="{StaticResource MutedTextBrush}" Margin="0,5,0,0" />
@@ -142,12 +142,12 @@
       <Border Style="{StaticResource Card}">
         <TabControl x:Name="ViewTabs" SelectionChanged="ViewTabs_SelectionChanged">
           <TabControl.Tag>
-            <Border CornerRadius="6" Background="#141922" BorderBrush="#2A3341" BorderThickness="1" Width="260" Height="28">
+            <Border CornerRadius="6" Background="#0F1215" BorderBrush="#23282F" BorderThickness="1" Width="260" Height="28">
               <DockPanel>
                 <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" Foreground="{StaticResource MutedTextBrush}" Margin="9,0,6,0" FontSize="11" />
                 <Button x:Name="ClearSearchButton" DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Content="&#xE711;" FontFamily="{StaticResource IconFont}" FontSize="9" Padding="7,2" Click="ClearSearch_Click" Visibility="Collapsed" />
                 <Grid>
-                  <TextBlock x:Name="SearchHint" Text="Rechercher un fichier…" Foreground="#6C7889" VerticalAlignment="Center" IsHitTestVisible="False" />
+                  <TextBlock x:Name="SearchHint" Text="Rechercher un fichier…" Foreground="#5C636D" VerticalAlignment="Center" IsHitTestVisible="False" />
                   <TextBox x:Name="SearchBox" Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextBrush}" CaretBrush="{StaticResource AccentBrush}" VerticalContentAlignment="Center" Padding="0" TextChanged="SearchBox_TextChanged" />
                 </Grid>
               </DockPanel>
@@ -166,7 +166,7 @@
                         <StackPanel Orientation="Horizontal" ToolTip="{Binding ToolTip}">
                           <Border Width="{Binding Indent}" />
                           <Border Width="18" Background="Transparent" MouseLeftButtonDown="Expander_MouseLeftButtonDown" Cursor="Hand">
-                            <TextBlock Text="{Binding Expander}" Style="{StaticResource Icon}" FontSize="9" Foreground="#8C99AC" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding Expander}" Style="{StaticResource Icon}" FontSize="9" Foreground="#7D8590" HorizontalAlignment="Center" />
                           </Border>
                           <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="14" Foreground="{Binding GlyphBrush}" Margin="2,0,8,0" />
                           <TextBlock Text="{Binding Name}" Opacity="{Binding NameOpacity}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
@@ -179,10 +179,10 @@
                     <GridViewColumn.CellTemplate>
                       <DataTemplate DataType="{x:Type storage:TreeRow}">
                         <StackPanel Orientation="Horizontal">
-                          <Border Width="64" Height="10" CornerRadius="2" Background="#232B37" VerticalAlignment="Center">
-                            <Border HorizontalAlignment="Left" Width="{Binding BarWidth}" CornerRadius="2" Background="#4F9E80" />
+                          <Border Width="64" Height="10" CornerRadius="2" Background="#1C2026" VerticalAlignment="Center">
+                            <Border HorizontalAlignment="Left" Width="{Binding BarWidth}" CornerRadius="2" Background="#5BC79D" />
                           </Border>
-                          <TextBlock Text="{Binding PercentText}" Margin="8,0,0,0" FontSize="11.5" Foreground="#B9C4D3" VerticalAlignment="Center" />
+                          <TextBlock Text="{Binding PercentText}" Margin="8,0,0,0" FontSize="11.5" Foreground="#A7AEB8" VerticalAlignment="Center" />
                         </StackPanel>
                       </DataTemplate>
                     </GridViewColumn.CellTemplate>
@@ -196,31 +196,31 @@
                   <GridViewColumn Width="96">
                     <GridViewColumnHeader Content="Alloué" Tag="Allocated" Click="TreeHeader_Click" />
                     <GridViewColumn.CellTemplate>
-                      <DataTemplate DataType="{x:Type storage:TreeRow}"><TextBlock Text="{Binding AllocatedText}" Foreground="#B9C4D3" /></DataTemplate>
+                      <DataTemplate DataType="{x:Type storage:TreeRow}"><TextBlock Text="{Binding AllocatedText}" Foreground="#A7AEB8" /></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
                   <GridViewColumn Width="84">
                     <GridViewColumnHeader Content="Éléments" Tag="Items" Click="TreeHeader_Click" />
                     <GridViewColumn.CellTemplate>
-                      <DataTemplate DataType="{x:Type storage:TreeRow}"><TextBlock Text="{Binding ItemsText}" Foreground="#B9C4D3" /></DataTemplate>
+                      <DataTemplate DataType="{x:Type storage:TreeRow}"><TextBlock Text="{Binding ItemsText}" Foreground="#A7AEB8" /></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
                   <GridViewColumn Width="80">
                     <GridViewColumnHeader Content="Fichiers" Tag="Items" Click="TreeHeader_Click" />
                     <GridViewColumn.CellTemplate>
-                      <DataTemplate DataType="{x:Type storage:TreeRow}"><TextBlock Text="{Binding FilesText}" Foreground="#B9C4D3" /></DataTemplate>
+                      <DataTemplate DataType="{x:Type storage:TreeRow}"><TextBlock Text="{Binding FilesText}" Foreground="#A7AEB8" /></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
                   <GridViewColumn Width="80">
                     <GridViewColumnHeader Content="Dossiers" Tag="Items" Click="TreeHeader_Click" />
                     <GridViewColumn.CellTemplate>
-                      <DataTemplate DataType="{x:Type storage:TreeRow}"><TextBlock Text="{Binding FoldersText}" Foreground="#B9C4D3" /></DataTemplate>
+                      <DataTemplate DataType="{x:Type storage:TreeRow}"><TextBlock Text="{Binding FoldersText}" Foreground="#A7AEB8" /></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
                   <GridViewColumn Width="128">
                     <GridViewColumnHeader Content="Modifié" Tag="Modified" Click="TreeHeader_Click" />
                     <GridViewColumn.CellTemplate>
-                      <DataTemplate DataType="{x:Type storage:TreeRow}"><TextBlock Text="{Binding ModifiedText}" Foreground="#B9C4D3" /></DataTemplate>
+                      <DataTemplate DataType="{x:Type storage:TreeRow}"><TextBlock Text="{Binding ModifiedText}" Foreground="#A7AEB8" /></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
                 </GridView>
@@ -235,7 +235,7 @@
               </StackPanel>
             </TabItem.Header>
             <DockPanel>
-              <Border x:Name="FilterChip" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="10,8,0,2" CornerRadius="11" Padding="10,3,4,3" Background="#22303A" BorderBrush="#35506A" BorderThickness="1" Visibility="Collapsed">
+              <Border x:Name="FilterChip" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="10,8,0,2" CornerRadius="11" Padding="10,3,4,3" Background="#1C2026" BorderBrush="#2F353D" BorderThickness="1" Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
                   <Border x:Name="FilterSwatch" Width="10" Height="10" CornerRadius="2" VerticalAlignment="Center" Margin="0,0,7,0" />
                   <TextBlock x:Name="FilterText" VerticalAlignment="Center" FontSize="11.5" />
@@ -264,17 +264,17 @@
                     </GridViewColumn>
                     <GridViewColumn Header="Alloué" Width="96">
                       <GridViewColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type storage:FileRow}"><TextBlock Text="{Binding AllocatedText}" Foreground="#B9C4D3" /></DataTemplate>
+                        <DataTemplate DataType="{x:Type storage:FileRow}"><TextBlock Text="{Binding AllocatedText}" Foreground="#A7AEB8" /></DataTemplate>
                       </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Header="Modifié" Width="128">
                       <GridViewColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type storage:FileRow}"><TextBlock Text="{Binding ModifiedText}" Foreground="#B9C4D3" /></DataTemplate>
+                        <DataTemplate DataType="{x:Type storage:FileRow}"><TextBlock Text="{Binding ModifiedText}" Foreground="#A7AEB8" /></DataTemplate>
                       </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Header="Dossier" Width="460">
                       <GridViewColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type storage:FileRow}"><TextBlock Text="{Binding Folder}" Foreground="#8E9AAC" TextTrimming="CharacterEllipsis" /></DataTemplate>
+                        <DataTemplate DataType="{x:Type storage:FileRow}"><TextBlock Text="{Binding Folder}" Foreground="#7D8590" TextTrimming="CharacterEllipsis" /></DataTemplate>
                       </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                   </GridView>
@@ -290,7 +290,7 @@
       <GridSplitter Grid.Column="1" Width="8" HorizontalAlignment="Stretch" Background="Transparent" ResizeBehavior="PreviousAndNext" />
       <Border Grid.Column="2" Style="{StaticResource Card}">
         <DockPanel>
-          <Border DockPanel.Dock="Top" BorderBrush="#262F3C" BorderThickness="0,0,0,1" Padding="14,10">
+          <Border DockPanel.Dock="Top" BorderBrush="#1C2026" BorderThickness="0,0,0,1" Padding="14,10">
             <DockPanel>
               <TextBlock x:Name="ExtensionCount" DockPanel.Dock="Right" Foreground="{StaticResource MutedTextBrush}" FontSize="11" VerticalAlignment="Center" />
               <TextBlock Text="Types de fichiers" FontWeight="SemiBold" />
@@ -318,12 +318,12 @@
                 </GridViewColumn>
                 <GridViewColumn Header="%" Width="62">
                   <GridViewColumn.CellTemplate>
-                    <DataTemplate DataType="{x:Type storage:ExtensionRow}"><TextBlock Text="{Binding PercentText}" Foreground="#B9C4D3" /></DataTemplate>
+                    <DataTemplate DataType="{x:Type storage:ExtensionRow}"><TextBlock Text="{Binding PercentText}" Foreground="#A7AEB8" /></DataTemplate>
                   </GridViewColumn.CellTemplate>
                 </GridViewColumn>
                 <GridViewColumn Header="Fichiers" Width="66">
                   <GridViewColumn.CellTemplate>
-                    <DataTemplate DataType="{x:Type storage:ExtensionRow}"><TextBlock Text="{Binding FilesText}" Foreground="#B9C4D3" /></DataTemplate>
+                    <DataTemplate DataType="{x:Type storage:ExtensionRow}"><TextBlock Text="{Binding FilesText}" Foreground="#A7AEB8" /></DataTemplate>
                   </GridViewColumn.CellTemplate>
                 </GridViewColumn>
               </GridView>
@@ -338,7 +338,7 @@
     <!-- Treemap. -->
     <Border x:Name="TreemapCard" Grid.Row="5" Style="{StaticResource Card}" Visibility="Collapsed">
       <DockPanel>
-        <Border DockPanel.Dock="Top" BorderBrush="#262F3C" BorderThickness="0,0,0,1" Padding="10,6">
+        <Border DockPanel.Dock="Top" BorderBrush="#1C2026" BorderThickness="0,0,0,1" Padding="10,6">
           <DockPanel>
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
               <Button x:Name="TreemapUpButton" Style="{StaticResource ToolButton}" Click="TreemapUp_Click" ToolTip="Remonter d’un niveau">
@@ -361,7 +361,7 @@
     <Border x:Name="WelcomePanel" Grid.Row="2" Grid.RowSpan="4" Style="{StaticResource Card}" Margin="0,12,0,0">
       <Grid>
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="560">
-          <Border Width="74" Height="74" CornerRadius="37" Background="#1C2B27" HorizontalAlignment="Center">
+          <Border Width="74" Height="74" CornerRadius="37" Background="#13201B" HorizontalAlignment="Center">
             <TextBlock Text="&#xEDA2;" Style="{StaticResource Icon}" FontSize="32" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" />
           </Border>
           <TextBlock Text="Voyez ce qui remplit vos disques" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,0" />
@@ -370,7 +370,7 @@
           <Button Style="{StaticResource AccentButton}" HorizontalAlignment="Center" Margin="0,22,0,0" Padding="22,10" Click="ScanButton_Click">
             <StackPanel Orientation="Horizontal">
               <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" Margin="0,0,9,0" />
-              <TextBlock Text="Analyser le disque sélectionné" Foreground="#F4FFFA" FontWeight="SemiBold" />
+              <TextBlock Text="Analyser le disque sélectionné" Foreground="#0B0D10" FontWeight="SemiBold" />
             </StackPanel>
           </Button>
         </StackPanel>
@@ -378,7 +378,7 @@
     </Border>
 
     <!-- Analyse en cours. -->
-    <Border x:Name="ScanOverlay" Grid.Row="2" Grid.RowSpan="4" Margin="0,12,0,0" CornerRadius="10" Background="#F2121620" BorderBrush="#262F3C" BorderThickness="1" Visibility="Collapsed">
+    <Border x:Name="ScanOverlay" Grid.Row="2" Grid.RowSpan="4" Margin="0,12,0,0" CornerRadius="10" Background="#F2121620" BorderBrush="#1C2026" BorderThickness="1" Visibility="Collapsed">
       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="420">
         <TextBlock x:Name="OverlayTitle" Text="Analyse en cours…" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" />
         <ProgressBar IsIndeterminate="True" Height="4" Margin="0,16,0,0" BorderThickness="0" />

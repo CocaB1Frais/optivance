@@ -182,12 +182,26 @@ internal sealed class ScanSession
             var allocated = ReadUInt64(ref reader);
             var duplicate = ReadInt32(ref reader) != 0;
             var modified = (long)ReadUInt64(ref reader);
-            Expect(ref reader, JsonTokenType.EndArray);
+            // 10e champ (optionnel) : partie en ligne des fichiers cloud.
+            ulong cloud = 0;
+            if (!reader.Read())
+            {
+                throw new InvalidDataException("Lot de résultats tronqué.");
+            }
+            if (reader.TokenType == JsonTokenType.Number)
+            {
+                cloud = reader.GetUInt64();
+                Expect(ref reader, JsonTokenType.EndArray);
+            }
+            else if (reader.TokenType != JsonTokenType.EndArray)
+            {
+                throw new InvalidDataException("Ligne de résultat mal formée.");
+            }
             if (parent >= id || parent < -1 || childStart < 0 || childCount < 0 || (!isDirectory && childCount != 0))
             {
                 throw new InvalidDataException("Le moteur a envoyé un index d’analyse incohérent.");
             }
-            Entries.Add(new ScanEntry(id, parent, childStart, childCount, isDirectory, name, logical, allocated, duplicate, modified));
+            Entries.Add(new ScanEntry(id, parent, childStart, childCount, isDirectory, name, logical, allocated, duplicate, modified, cloud));
         }
         if (reader.TokenType != JsonTokenType.EndArray)
         {

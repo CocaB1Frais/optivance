@@ -19,6 +19,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         Window_StateChanged(this, EventArgs.Empty);
+        ApplyUiScale();
         var version = typeof(App).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
             .OfType<System.Reflection.AssemblyInformationalVersionAttribute>().FirstOrDefault()?.InformationalVersion.Split('+')[0];
         VersionText.Text = $"OPTIVANCE {version}";
@@ -58,6 +59,7 @@ public partial class MainWindow : Window
         RegisterHotkeys();
         SettingsPage.SettingsChanged += () =>
         {
+            ApplyUiScale();
             RegisterHotkeys();
             _alerts.ApplySettings();
             _widget?.ApplySettings();
@@ -235,7 +237,7 @@ public partial class MainWindow : Window
             ? new Thickness(frame.Left + 2, frame.Top + 2, frame.Right + 2, frame.Bottom + 2)
             : new Thickness(0);
         WindowFrame.BorderThickness = maximized ? new Thickness(0) : new Thickness(1);
-        WindowFrame.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x30, 0x3B, 0x4B));
+        WindowFrame.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x2A, 0x2F, 0x36));
         MaximizeGlyph.Data = System.Windows.Media.Geometry.Parse(maximized ? "M2.5,0.5 H9.5 V7.5 M0.5,2.5 H7.5 V9.5 H0.5 Z" : "M0.5,0.5 H9.5 V9.5 H0.5 Z");
         MaximizeButton.ToolTip = maximized ? "Niveau inférieur" : "Agrandir";
     }
@@ -272,6 +274,23 @@ public partial class MainWindow : Window
         Topmost = true;
         Topmost = false;
         Focus();
+    }
+
+    // ───────────────────────────── Taille de l'interface ─────────────────────────────
+
+    /// <summary>Agrandit toute l'interface (textes, icônes, cartes) selon le réglage « Taille de l'interface ».</summary>
+    private void ApplyUiScale()
+    {
+        var scale = App.UiScale;
+        if (WindowFrame.Child is FrameworkElement root)
+        {
+            root.LayoutTransform = Math.Abs(scale - 1) < 0.001 ? System.Windows.Media.Transform.Identity : new System.Windows.Media.ScaleTransform(scale, scale);
+        }
+        // Zone de déplacement de la fenêtre : même hauteur que la barre de titre agrandie.
+        if (System.Windows.Shell.WindowChrome.GetWindowChrome(this) is { } chrome)
+        {
+            chrome.CaptionHeight = 34 * scale;
+        }
     }
 
     // ───────────────────────────── Mises à jour ─────────────────────────────
@@ -314,17 +333,35 @@ public partial class MainWindow : Window
             return;
         }
         _pendingRelease = release;
-        if (manual)
+        ShowUpdateBanner(release);
+        if (!IsVisible)
         {
-            await OfferUpdateAsync();
-        }
-        else
-        {
+            // Fenêtre cachée dans la zone de notification : une notification ramène vers le bandeau.
             _tray.ShowBalloonTip(8000, $"OPTIVANCE {release.Version.ToString(3)} est disponible",
                 "Cliquez ici pour voir les nouveautés et mettre à jour en un clic.", Forms.ToolTipIcon.Info);
         }
     }
 
+    /// <summary>Bandeau en haut de l'application (comme les lecteurs modernes) : nouveautés + Mettre à jour.</summary>
+    private void ShowUpdateBanner(ReleaseInfo release)
+    {
+        var firstLine = release.Notes.Split('\n').Select(line => line.Trim().TrimStart('-', '*', '#', ' ').Replace("**", ""))
+            .FirstOrDefault(line => line.Length > 0 && !line.StartsWith(release.Version.ToString(3), StringComparison.Ordinal));
+        UpdateTitle.Text = $"OPTIVANCE {release.Version.ToString(3)} est disponible";
+        UpdateDetail.Text = firstLine is null ? $"{release.ExeSize / 1048576.0:0} Mo · vos paramètres sont conservés" : firstLine;
+        UpdateDetail.ToolTip = release.Notes.Length > 0 ? release.Notes : null;
+        UpdateDetail.Visibility = Visibility.Visible;
+        UpdateProgressTrack.Visibility = Visibility.Collapsed;
+        UpdateNowButton.IsEnabled = UpdateLaterButton.IsEnabled = true;
+        UpdateNowButton.Content = "Mettre à jour";
+        UpdateBanner.Visibility = Visibility.Visible;
+    }
+
+    private void UpdateLater_Click(object sender, RoutedEventArgs e) => UpdateBanner.Visibility = Visibility.Collapsed;
+
+    private async void UpdateNow_Click(object sender, RoutedEventArgs e) => await OfferUpdateAsync();
+
+    /// <summary>Clic sur « Mettre à jour » (bandeau ou notification) : téléchargement suivi dans le bandeau, puis relance.</summary>
     private async Task OfferUpdateAsync()
     {
         if (_pendingRelease is not { } release || _updating)
@@ -332,19 +369,22 @@ public partial class MainWindow : Window
             return;
         }
         ShowFromTray();
-        var notes = release.Notes.Length > 900 ? release.Notes[..900] + "…" : release.Notes;
-        if (!Optivance.Desktop.Storage.ConfirmDialog.Ask(this, $"Mettre à jour vers OPTIVANCE {release.Version.ToString(3)} ?",
-                $"{notes}\n\nOPTIVANCE va télécharger la nouvelle version ({release.ExeSize / 1048576.0:0} Mo), vérifier son empreinte, puis redémarrer. Vos paramètres et votre historique sont conservés.",
-                [("Version actuelle", UpdateService.CurrentVersion.ToString(3)), ("Nouvelle version", release.Version.ToString(3))], "Mettre à jour", danger: false))
-        {
-            return;
-        }
+        ShowUpdateBanner(release);
         _updating = true;
+        UpdateNowButton.IsEnabled = UpdateLaterButton.IsEnabled = false;
+        UpdateNowButton.Content = "Téléchargement…";
+        UpdateDetail.Visibility = Visibility.Collapsed;
+        UpdateProgressTrack.Visibility = Visibility.Visible;
         var exe = Environment.ProcessPath!;
         try
         {
-            var progress = new Progress<double>(value => SetStatus($"Téléchargement de la mise à jour… {value:P0}"));
+            var progress = new Progress<double>(value =>
+            {
+                UpdateProgressFill.Width = Math.Max(0, UpdateProgressTrack.ActualWidth * Math.Clamp(value, 0, 1));
+                SetStatus($"Téléchargement de la mise à jour… {value:P0}");
+            });
             var downloaded = await UpdateService.DownloadAsync(release, progress);
+            UpdateNowButton.Content = "Redémarrage…";
             SetStatus("Installation de la mise à jour…");
             UpdateService.Install(downloaded, exe);
             App.History.Add(HistoryCategory.Application, "Mise à jour", "OPTIVANCE", $"{UpdateService.CurrentVersion.ToString(3)} → {release.Version.ToString(3)}");
@@ -354,6 +394,7 @@ public partial class MainWindow : Window
         catch (Exception error) when (error is System.Net.Http.HttpRequestException or TaskCanceledException or System.IO.IOException or UnauthorizedAccessException or System.IO.InvalidDataException)
         {
             _updating = false;
+            ShowUpdateBanner(release);
             SetStatus("Mise à jour annulée.");
             App.History.Add(HistoryCategory.Application, "Mise à jour", "OPTIVANCE", error.Message, success: false);
             var hint = error is UnauthorizedAccessException ? "\n\nLe dossier d’OPTIVANCE est protégé en écriture (par exemple Program Files) : déplacez OPTIVANCE.exe dans un dossier personnel (Bureau, Documents)." : "";

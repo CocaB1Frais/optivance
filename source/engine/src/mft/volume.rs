@@ -315,6 +315,7 @@ fn standard_info(handle: &OwnedHandle) -> io::Result<FileSizes> {
         logical: standard.end_of_file.max(0) as u64,
         allocated: standard.allocation_size.max(0) as u64,
         links: standard.number_of_links,
+        online: 0,
     })
 }
 

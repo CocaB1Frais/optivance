@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using Optivance.Core;
 using Optivance.Core.Storage;
@@ -55,7 +55,7 @@ public sealed class CleaningPage : UserControl
 
         var header = new DockPanel { Margin = new Thickness(0, 0, 0, 16) };
         var titles = new StackPanel();
-        titles.Children.Add(new TextBlock { Text = "Nettoyage", FontSize = 22, FontWeight = FontWeights.SemiBold });
+        titles.Children.Add(new TextBlock { Text = "Nettoyage", FontSize = 28, FontWeight = FontWeights.SemiBold });
         titles.Children.Add(new TextBlock { Text = "Fichiers temporaires et caches régénérés automatiquement. Vos documents ne sont jamais concernés.", Foreground = CardKit.Muted, Margin = new Thickness(1, 3, 0, 0) });
         var tools = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         tools.Children.Add(_total);

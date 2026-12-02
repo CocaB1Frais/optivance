@@ -1,4 +1,4 @@
-namespace Optivance.Core.Storage;
+﻿namespace Optivance.Core.Storage;
 
 public enum StorageSortKey
 {
@@ -43,6 +43,8 @@ public sealed class StorageTree
     private readonly ulong[] _weightAllocated;
     private readonly bool[] _duplicate;
     private readonly long[] _modified;
+    private readonly ulong[] _cloud;
+    private readonly ulong[] _cloudWeight;
     private readonly long[] _files;
     private readonly long[] _folders;
     private readonly int[] _extension;
@@ -70,6 +72,8 @@ public sealed class StorageTree
         _weightAllocated = new ulong[count];
         _duplicate = new bool[count];
         _modified = new long[count];
+        _cloud = new ulong[count];
+        _cloudWeight = new ulong[count];
         _files = new long[count];
         _folders = new long[count];
         _extension = new int[count];
@@ -89,6 +93,8 @@ public sealed class StorageTree
             _allocated[id] = entry.AllocatedBytes;
             _duplicate[id] = entry.IsHardLinkDuplicate;
             _modified[id] = entry.Modified;
+            _cloud[id] = entry.CloudBytes;
+            _cloudWeight[id] = !entry.IsDirectory && entry.IsHardLinkDuplicate ? 0 : entry.CloudBytes;
             _bySize[id] = id;
             if (entry.IsDirectory)
             {
@@ -169,6 +175,12 @@ public sealed class StorageTree
     public bool IsDuplicate(int id) => _duplicate[id];
     public bool IsDeleted(int id) => _deleted[id];
     public long Modified(int id) => _modified[id];
+
+    /// <summary>Partie restée dans le cloud (non stockée sur le disque, non comptée dans les tailles).</summary>
+    public ulong CloudBytes(int id) => _cloud[id];
+
+    /// <summary>Fichier « à la demande » dont une partie n'est pas sur le disque.</summary>
+    public bool IsCloud(int id) => !_isDirectory[id] && _cloud[id] > 0;
     public long Files(int id) => _files[id];
     public long Folders(int id) => _folders[id];
     public long Items(int id) => _files[id] + _folders[id];
@@ -300,6 +312,7 @@ public sealed class StorageTree
         }
         var weight = _weight[id];
         var allocated = _weightAllocated[id];
+        var cloud = _cloudWeight[id];
         var files = _isDirectory[id] ? _files[id] : 1;
         var folders = _isDirectory[id] ? _folders[id] + 1 : 0;
         RemoveFromExtensions(id);
@@ -308,6 +321,8 @@ public sealed class StorageTree
         {
             _weight[current] -= Math.Min(_weight[current], weight);
             _weightAllocated[current] -= Math.Min(_weightAllocated[current], allocated);
+            _cloudWeight[current] -= Math.Min(_cloudWeight[current], cloud);
+            _cloud[current] = _cloudWeight[current];
             _files[current] -= files;
             _folders[current] -= folders;
         }

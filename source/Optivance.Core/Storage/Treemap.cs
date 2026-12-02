@@ -1,4 +1,4 @@
-namespace Optivance.Core.Storage;
+﻿namespace Optivance.Core.Storage;
 
 public readonly record struct RectD(double X, double Y, double Width, double Height)
 {
@@ -198,16 +198,16 @@ public static class CushionTreemap
                     if (titled)
                     {
                         // Marges et poussière d'éléments minuscules, puis bandeau et contour.
-                        FillFlat(frame, rect, 0x262C36, id, onlyEmpty: true);
+                        FillFlat(frame, rect, 0x15181D, id, onlyEmpty: true);
                         var header = new RectD(rect.X, rect.Y, rect.Width, headerHeight);
-                        FillFlat(frame, header, 0x323A47, id, onlyEmpty: false);
-                        Outline(frame, rect, 0x0E1116, id);
+                        FillFlat(frame, header, 0x1C2026, id, onlyEmpty: false);
+                        Outline(frame, rect, 0x0B0D10, id);
                         frame.Labels.Add(new TreemapLabel(id, header));
                     }
                     else
                     {
                         // Le cadre (et la poussière d'éléments minuscules) reste au dossier.
-                        Fill(frame, rect, surface, 0x3A4150, id, onlyEmpty: true);
+                        Fill(frame, rect, surface, 0x22272E, id, onlyEmpty: true);
                     }
                     return;
                 }
@@ -215,6 +215,26 @@ public static class CushionTreemap
         }
         var color = tree.IsDirectory(id) ? 0x5A6272 : colorOf(id);
         Fill(frame, rect, surface, color, id, onlyEmpty: false);
+        Separate(frame, rect, id);
+    }
+
+    /// <summary>Couleur des fines séparations entre cases (fond Graphite).</summary>
+    public const int SeparatorColor = 0x0B0D10;
+
+    /// <summary>
+    /// Fine séparation noire sur les bords droit et bas de chaque case (les bords gauche et haut
+    /// viennent de la case voisine ou du cadre du dossier) : un trait d'un pixel entre deux cases.
+    /// Les cases trop petites (moins de 4 pixels) ne sont pas séparées, pour rester visibles.
+    /// </summary>
+    private static void Separate(TreemapFrame frame, RectD rect, int owner)
+    {
+        var (x0, y0, x1, y1) = Pixels(frame, rect);
+        if (x1 - x0 < 4 || y1 - y0 < 4)
+        {
+            return;
+        }
+        FillFlat(frame, new RectD(x1 - 1, y0, 1, y1 - y0), SeparatorColor, owner, onlyEmpty: false);
+        FillFlat(frame, new RectD(x0, y1 - 1, x1 - x0, 1), SeparatorColor, owner, onlyEmpty: false);
     }
 
     private static (int X0, int Y0, int X1, int Y1) Pixels(TreemapFrame frame, RectD rect) => (

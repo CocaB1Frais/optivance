@@ -1,19 +1,19 @@
-<Application x:Class="Optivance.Desktop.App"
+﻿<Application x:Class="Optivance.Desktop.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              ShutdownMode="OnExplicitShutdown">
   <Application.Resources>
-    <Color x:Key="AccentColor">#72E0B1</Color>
-    <Color x:Key="AccentStrongColor">#2E765C</Color>
-    <Color x:Key="WindowColor">#10131A</Color>
-    <Color x:Key="SurfaceColor">#171B24</Color>
-    <Color x:Key="RaisedSurfaceColor">#1E2430</Color>
-    <Color x:Key="HoverSurfaceColor">#2A3543</Color>
-    <Color x:Key="SelectedSurfaceColor">#244D3E</Color>
-    <Color x:Key="BorderColor">#303B4B</Color>
-    <Color x:Key="TextColor">#EDF2F8</Color>
-    <Color x:Key="MutedColor">#9CA8BA</Color>
-    <Color x:Key="DisabledColor">#667283</Color>
+    <Color x:Key="AccentColor">#6EE7B7</Color>
+    <Color x:Key="AccentStrongColor">#2F6B57</Color>
+    <Color x:Key="WindowColor">#0B0D10</Color>
+    <Color x:Key="SurfaceColor">#111418</Color>
+    <Color x:Key="RaisedSurfaceColor">#161A1F</Color>
+    <Color x:Key="HoverSurfaceColor">#20252C</Color>
+    <Color x:Key="SelectedSurfaceColor">#1A2420</Color>
+    <Color x:Key="BorderColor">#2A2F36</Color>
+    <Color x:Key="TextColor">#E8EAED</Color>
+    <Color x:Key="MutedColor">#7D8590</Color>
+    <Color x:Key="DisabledColor">#4B525B</Color>
 
     <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
     <SolidColorBrush x:Key="AccentStrongBrush" Color="{StaticResource AccentStrongColor}" />
@@ -30,7 +30,7 @@
 
     <Style TargetType="TextBlock">
       <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
-      <Setter Property="FontFamily" Value="Segoe UI" />
+      <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
       <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
     </Style>
 
@@ -41,19 +41,19 @@
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="Padding" Value="14,9" />
       <Setter Property="Cursor" Value="Hand" />
-      <Setter Property="FontFamily" Value="Segoe UI" />
+      <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
       <Setter Property="FocusVisualStyle" Value="{x:Null}" />
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" SnapsToDevicePixels="True">
+            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9" SnapsToDevicePixels="True">
               <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" />
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{StaticResource SurfaceHoverBrush}" /><Setter TargetName="Chrome" Property="BorderBrush" Value="#56677C" /></Trigger>
-              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#20382F" /><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource AccentBrush}" /></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{StaticResource SurfaceHoverBrush}" /><Setter TargetName="Chrome" Property="BorderBrush" Value="#4A5059" /></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#1A2420" /><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource AccentBrush}" /></Trigger>
               <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource FocusBrush}" /><Setter TargetName="Chrome" Property="BorderThickness" Value="2" /></Trigger>
-              <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource DisabledBrush}" /><Setter TargetName="Chrome" Property="Background" Value="#191D25" /><Setter TargetName="Chrome" Property="BorderBrush" Value="#252B35" /></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource DisabledBrush}" /><Setter TargetName="Chrome" Property="Background" Value="#13161A" /><Setter TargetName="Chrome" Property="BorderBrush" Value="#1C2026" /></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -64,7 +64,7 @@
       <Setter Property="Background" Value="{StaticResource WindowBrush}" />
       <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
       <Setter Property="CaretBrush" Value="{StaticResource AccentBrush}" />
-      <Setter Property="SelectionBrush" Value="#496A5C" />
+      <Setter Property="SelectionBrush" Value="#2F4A40" />
       <Setter Property="SelectionTextBrush" Value="{StaticResource TextBrush}" />
       <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
       <Setter Property="BorderThickness" Value="1" />
@@ -77,8 +77,8 @@
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource FocusBrush}" /><Setter TargetName="Chrome" Property="BorderThickness" Value="2" /></Trigger>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#53647A" /></Trigger>
-              <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource DisabledBrush}" /><Setter TargetName="Chrome" Property="Background" Value="#191D25" /><Setter TargetName="Chrome" Property="BorderBrush" Value="#252B35" /></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#4A5059" /></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource DisabledBrush}" /><Setter TargetName="Chrome" Property="Background" Value="#13161A" /><Setter TargetName="Chrome" Property="BorderBrush" Value="#1C2026" /></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -107,9 +107,9 @@
                       </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
-                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ToggleChrome" Property="Background" Value="{StaticResource SurfaceHoverBrush}" /><Setter TargetName="ToggleChrome" Property="BorderBrush" Value="#56677C" /></Trigger>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ToggleChrome" Property="Background" Value="{StaticResource SurfaceHoverBrush}" /><Setter TargetName="ToggleChrome" Property="BorderBrush" Value="#4A5059" /></Trigger>
                       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ToggleChrome" Property="BorderBrush" Value="{StaticResource FocusBrush}" /><Setter TargetName="ToggleChrome" Property="BorderThickness" Value="2" /></Trigger>
-                      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ToggleChrome" Property="Background" Value="#191D25" /><Setter TargetName="ToggleChrome" Property="BorderBrush" Value="#252B35" /></Trigger>
+                      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ToggleChrome" Property="Background" Value="#13161A" /><Setter TargetName="ToggleChrome" Property="BorderBrush" Value="#1C2026" /></Trigger>
                     </ControlTemplate.Triggers>
                   </ControlTemplate>
                 </ToggleButton.Template>
@@ -184,12 +184,12 @@
       <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="GridLinesVisibility" Value="Horizontal" />
-      <Setter Property="HorizontalGridLinesBrush" Value="#28313E" />
-      <Setter Property="VerticalGridLinesBrush" Value="#28313E" />
+      <Setter Property="HorizontalGridLinesBrush" Value="#22272E" />
+      <Setter Property="VerticalGridLinesBrush" Value="#22272E" />
       <Setter Property="HeadersVisibility" Value="Column" />
       <Setter Property="RowHeaderWidth" Value="0" />
-      <Setter Property="RowBackground" Value="#151A23" />
-      <Setter Property="AlternatingRowBackground" Value="#191F29" />
+      <Setter Property="RowBackground" Value="#0F1215" />
+      <Setter Property="AlternatingRowBackground" Value="#13161A" />
       <Setter Property="CanUserAddRows" Value="False" />
       <Setter Property="CanUserDeleteRows" Value="False" />
       <Setter Property="IsReadOnly" Value="True" />
@@ -201,9 +201,9 @@
       <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
     </Style>
     <Style TargetType="DataGridColumnHeader">
-      <Setter Property="Background" Value="#202733" />
+      <Setter Property="Background" Value="#181C21" />
       <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
-      <Setter Property="BorderBrush" Value="#303B4B" />
+      <Setter Property="BorderBrush" Value="#2A2F36" />
       <Setter Property="BorderThickness" Value="0,0,1,1" />
       <Setter Property="Padding" Value="8,7" />
       <Setter Property="FontSize" Value="10" />
@@ -211,13 +211,13 @@
     </Style>
     <Style TargetType="DataGridRow">
       <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
-      <Setter Property="BorderBrush" Value="#28313E" />
+      <Setter Property="BorderBrush" Value="#22272E" />
       <Setter Property="BorderThickness" Value="0,0,0,1" />
       <Setter Property="MinHeight" Value="31" />
       <Setter Property="SnapsToDevicePixels" Value="True" />
       <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#26313E" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" /></Trigger>
-        <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#274F42" /><Setter Property="Foreground" Value="#FFFFFF" /></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#1F2329" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" /></Trigger>
+        <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#22302A" /><Setter Property="Foreground" Value="#FFFFFF" /></Trigger>
         <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="{StaticResource FocusBrush}" /></Trigger>
         <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource DisabledBrush}" /></Trigger>
       </Style.Triggers>
@@ -230,7 +230,7 @@
       <Setter Property="FocusVisualStyle" Value="{x:Null}" />
       <Style.Triggers>
         <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#FFFFFF" /></Trigger>
-        <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#274F42" /><Setter Property="Foreground" Value="#FFFFFF" /></Trigger>
+        <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#22302A" /><Setter Property="Foreground" Value="#FFFFFF" /></Trigger>
         <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="{StaticResource FocusBrush}" /><Setter Property="BorderThickness" Value="1" /></Trigger>
         <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource DisabledBrush}" /></Trigger>
       </Style.Triggers>
@@ -259,7 +259,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Separator">
-            <Border Height="1" Background="#303B4B" Margin="8,4" />
+            <Border Height="1" Background="#2A2F36" Margin="8,4" />
           </ControlTemplate>
         </Setter.Value>
       </Setter>
@@ -284,12 +284,12 @@
     </Style>
 
     <Style TargetType="ToolTip">
-      <Setter Property="Background" Value="#202733" />
+      <Setter Property="Background" Value="#181C21" />
       <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
-      <Setter Property="BorderBrush" Value="#465468" />
+      <Setter Property="BorderBrush" Value="#3A3F47" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="Padding" Value="10,7" />
-      <Setter Property="FontFamily" Value="Segoe UI" />
+      <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
     </Style>
     <Style TargetType="Expander">
       <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
@@ -297,7 +297,7 @@
     </Style>
     <Style TargetType="ProgressBar">
       <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-      <Setter Property="Background" Value="#2A303B" />
+      <Setter Property="Background" Value="#24282E" />
       <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
     </Style>
     <!-- Interrupteur (case à cocher) pour les paramètres. -->
@@ -307,14 +307,14 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="CheckBox">
-            <Border x:Name="Track" Width="40" Height="22" CornerRadius="11" Background="#2A3240" BorderBrush="#3A4658" BorderThickness="1">
-              <Border x:Name="Knob" Width="16" Height="16" CornerRadius="8" Background="#9CA8BA" HorizontalAlignment="Left" Margin="2,0,0,0" />
+            <Border x:Name="Track" Width="40" Height="22" CornerRadius="11" Background="#2A2F36" BorderBrush="#353A42" BorderThickness="1">
+              <Border x:Name="Knob" Width="16" Height="16" CornerRadius="8" Background="#7D8590" HorizontalAlignment="Left" Margin="2,0,0,0" />
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="Track" Property="Background" Value="#2E765C" />
-                <Setter TargetName="Track" Property="BorderBrush" Value="#72E0B1" />
-                <Setter TargetName="Knob" Property="Background" Value="#F4FFFA" />
+                <Setter TargetName="Track" Property="Background" Value="#6EE7B7" />
+                <Setter TargetName="Track" Property="BorderBrush" Value="#6EE7B7" />
+                <Setter TargetName="Knob" Property="Background" Value="#0B0D10" />
                 <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
                 <Setter TargetName="Knob" Property="Margin" Value="0,0,2,0" />
               </Trigger>
@@ -330,9 +330,9 @@
 
     <Style x:Key="Card" TargetType="Border">
       <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
-      <Setter Property="BorderBrush" Value="#262F3C" />
+      <Setter Property="BorderBrush" Value="#1C2026" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="CornerRadius" Value="14" />
     </Style>
 
     <Style x:Key="Caption" TargetType="TextBlock">
@@ -346,12 +346,38 @@
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
-    <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-      <Setter Property="Background" Value="#2E765C" />
-      <Setter Property="BorderBrush" Value="#72E0B1" />
-      <Setter Property="Foreground" Value="#F4FFFA" />
+    <!-- Bouton principal Graphite : encre claire sur fond sombre, inversé (blanc, texte noir). -->
+    <Style x:Key="AccentButton" TargetType="Button">
+      <Setter Property="Background" Value="#E8EAED" />
+      <Setter Property="Foreground" Value="#0B0D10" />
       <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
       <Setter Property="Padding" Value="16,8" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="9" SnapsToDevicePixels="True">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" TextElement.Foreground="{TemplateBinding Foreground}">
+                <ContentPresenter.Resources>
+                  <!-- Le style global des TextBlock (texte clair) ne doit pas s'appliquer sur ce bouton blanc. -->
+                  <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
+                  </Style>
+                </ContentPresenter.Resources>
+              </ContentPresenter>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#FFFFFF" /></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#C9CDD2" /></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#FFFFFF" /></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Background" Value="#2A2F36" /><Setter Property="Foreground" Value="#5C636D" /></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
     </Style>
 
     <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
@@ -375,7 +401,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="GridViewColumnHeader">
             <Grid>
-              <Border x:Name="Chrome" Background="#1B212C" BorderBrush="#2A3341" BorderThickness="0,0,1,1" Padding="10,7,8,7">
+              <Border x:Name="Chrome" Background="#14181C" BorderBrush="#23282F" BorderThickness="0,0,1,1" Padding="10,7,8,7">
                 <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="True" />
               </Border>
               <Thumb x:Name="PART_HeaderGripper" HorizontalAlignment="Right" Width="8" Margin="0,0,-4,0" Cursor="SizeWE">
@@ -385,7 +411,7 @@
               </Thumb>
             </Grid>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#232B38" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" /></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#1C2026" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" /></Trigger>
               <Trigger Property="Role" Value="Padding"><Setter TargetName="Chrome" Property="BorderThickness" Value="0,0,0,1" /></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -413,18 +439,18 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ListViewItem">
-            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderThickness="0,0,0,1" BorderBrush="#1C222C" Height="28" SnapsToDevicePixels="True">
+            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderThickness="0,0,0,1" BorderBrush="#15181D" Height="28" SnapsToDevicePixels="True">
               <GridViewRowPresenter VerticalAlignment="Center" Columns="{TemplateBinding GridView.ColumnCollection}" />
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#202836" /></Trigger>
-              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#21473A" /></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#181C21" /></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#1E2B26" /></Trigger>
               <MultiTrigger>
                 <MultiTrigger.Conditions>
                   <Condition Property="IsSelected" Value="True" />
                   <Condition Property="Selector.IsSelectionActive" Value="True" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="Chrome" Property="Background" Value="#27604B" />
+                <Setter TargetName="Chrome" Property="Background" Value="#24342E" />
               </MultiTrigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -458,7 +484,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="TabControl">
             <DockPanel>
-              <Border DockPanel.Dock="Top" BorderBrush="#262F3C" BorderThickness="0,0,0,1">
+              <Border DockPanel.Dock="Top" BorderBrush="#1C2026" BorderThickness="0,0,0,1">
                 <DockPanel>
                   <ContentPresenter DockPanel.Dock="Right" Content="{TemplateBinding Tag}" VerticalAlignment="Center" Margin="0,0,8,0" />
                   <TabPanel IsItemsHost="True" Margin="6,0,0,0" />
@@ -485,10 +511,10 @@
                   <Thumb>
                     <Thumb.Template>
                       <ControlTemplate TargetType="Thumb">
-                        <Border x:Name="Grip" CornerRadius="4" Background="#3A4556" Margin="2" />
+                        <Border x:Name="Grip" CornerRadius="4" Background="#30353C" Margin="2" />
                         <ControlTemplate.Triggers>
-                          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="#56657A" /></Trigger>
-                          <Trigger Property="IsDragging" Value="True"><Setter TargetName="Grip" Property="Background" Value="#72E0B1" /></Trigger>
+                          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="#4A5059" /></Trigger>
+                          <Trigger Property="IsDragging" Value="True"><Setter TargetName="Grip" Property="Background" Value="#6EE7B7" /></Trigger>
                         </ControlTemplate.Triggers>
                       </ControlTemplate>
                     </Thumb.Template>
@@ -516,9 +542,9 @@
                       <Thumb>
                         <Thumb.Template>
                           <ControlTemplate TargetType="Thumb">
-                            <Border x:Name="Grip" CornerRadius="4" Background="#3A4556" Margin="2" />
+                            <Border x:Name="Grip" CornerRadius="4" Background="#30353C" Margin="2" />
                             <ControlTemplate.Triggers>
-                              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="#56657A" /></Trigger>
+                              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="#4A5059" /></Trigger>
                             </ControlTemplate.Triggers>
                           </ControlTemplate>
                         </Thumb.Template>

@@ -17,6 +17,8 @@ pub struct FileSizes {
     pub allocated: u64,
     /// Nombre de liens physiques déclaré par le système de fichiers.
     pub links: u32,
+    /// Partie d'un fichier cloud restée en ligne (non stockée sur le disque) ; 0 sinon.
+    pub online: u64,
 }
 
 #[derive(Debug, Default, PartialEq, Eq)]
@@ -57,6 +59,7 @@ pub fn assemble<E>(index: &MftIndex, mut query: impl FnMut(u128) -> Result<FileS
             });
             known.map_or((0, 0), |found| (found.logical, found.allocated))
         };
+        let online = if source.is_directory { 0 } else { sizes.get(&source.file_id).copied().flatten().map_or(0, |found| found.online) };
         let counted = !source.is_directory && !source.hard_link_duplicate;
         if counted {
             counters.unique_logical_bytes = counters.unique_logical_bytes.saturating_add(logical);
@@ -73,6 +76,8 @@ pub fn assemble<E>(index: &MftIndex, mut query: impl FnMut(u128) -> Result<FileS
             unique_allocated_bytes: if counted { allocated } else { 0 },
             hard_link_duplicate: source.hard_link_duplicate,
             modified: 0,
+            cloud_bytes: online,
+            unique_cloud_bytes: if counted { online } else { 0 },
         });
     }
 
@@ -114,7 +119,7 @@ mod tests {
         let mut calls = Vec::new();
         let assembled = assemble(&sample(), |id| {
             calls.push(id);
-            Ok::<_, ()>(FileSizes { logical: id as u64, allocated: 4096, links: if id == 40 { 2 } else { 1 } })
+            Ok::<_, ()>(FileSizes { logical: id as u64, allocated: 4096, links: if id == 40 { 2 } else { 1 }, online: 0 })
         });
         calls.sort_unstable();
         assert_eq!(calls, [40, 41]);
@@ -139,7 +144,7 @@ mod tests {
     #[test]
     fn keeps_flat_layout_from_index() {
         let index = sample();
-        let assembled = assemble(&index, |_| Ok::<_, ()>(FileSizes { logical: 1, allocated: 1, links: 1 }));
+        let assembled = assemble(&index, |_| Ok::<_, ()>(FileSizes { logical: 1, allocated: 1, links: 1, online: 0 }));
         for (built, source) in assembled.entries.iter().zip(&index.entries) {
             assert_eq!(
                 (built.parent_id, built.child_start, built.child_count, built.is_directory),
@@ -150,14 +155,14 @@ mod tests {
 
     #[test]
     fn counts_files_directories_and_unique_bytes_like_classic_scan() {
-        let assembled = assemble(&sample(), |id| Ok::<_, ()>(FileSizes { logical: id as u64, allocated: 0, links: 1 }));
+        let assembled = assemble(&sample(), |id| Ok::<_, ()>(FileSizes { logical: id as u64, allocated: 0, links: 1, online: 0 }));
         let counters = &assembled.counters;
         assert_eq!((counters.files, counters.directories, counters.unique_logical_bytes), (3, 2, 81));
     }
 
     #[test]
     fn failed_lookup_yields_zero_sizes_and_is_counted() {
-        let assembled = assemble(&sample(), |id| if id == 41 { Err("accès refusé") } else { Ok(FileSizes { logical: 7, allocated: 8, links: 2 }) });
+        let assembled = assemble(&sample(), |id| if id == 41 { Err("accès refusé") } else { Ok(FileSizes { logical: 7, allocated: 8, links: 2, online: 0 }) });
         let seul = assembled.entries.iter().find(|e| e.name == "seul").unwrap();
         assert_eq!((seul.logical_bytes, seul.allocated_bytes, seul.unique_logical_bytes), (0, 0, 0));
         assert_eq!(assembled.stats.failures, 1);
@@ -165,7 +170,7 @@ mod tests {
 
     #[test]
     fn reports_hard_link_names_missing_from_index() {
-        let assembled = assemble(&sample(), |id| Ok::<_, ()>(FileSizes { logical: 1, allocated: 1, links: if id == 41 { 3 } else { 2 } }));
+        let assembled = assemble(&sample(), |id| Ok::<_, ()>(FileSizes { logical: 1, allocated: 1, links: if id == 41 { 3 } else { 2 }, online: 0 }));
         assert_eq!(assembled.stats.missing_link_names, 2);
     }
 }
