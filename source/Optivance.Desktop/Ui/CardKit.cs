@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -14,10 +14,10 @@ internal static class CardKit
     public static Brush Text => Resource("TextBrush");
     public static readonly FontFamily Icons = new("Segoe Fluent Icons, Segoe MDL2 Assets");
 
-    public static readonly Brush CardBrush = Frozen(Color.FromRgb(0x1B, 0x20, 0x2A));
-    public static readonly Brush CardHoverBrush = Frozen(Color.FromRgb(0x20, 0x26, 0x32));
-    public static readonly Brush CardBorderBrush = Frozen(Color.FromRgb(0x2A, 0x33, 0x41));
-    public static readonly Brush ChipBrush = Frozen(Color.FromRgb(0x24, 0x2B, 0x37));
+    public static readonly Brush CardBrush = Frozen(Color.FromRgb(0x11, 0x14, 0x18));
+    public static readonly Brush CardHoverBrush = Frozen(Color.FromRgb(0x15, 0x19, 0x1E));
+    public static readonly Brush CardBorderBrush = Frozen(Color.FromRgb(0x1C, 0x20, 0x26));
+    public static readonly Brush ChipBrush = Frozen(Color.FromRgb(0x16, 0x1A, 0x1F));
     private static readonly Color SafeColor = Color.FromRgb(0x5C, 0xD6, 0x8A);
     private static readonly Color ModerateColor = Color.FromRgb(0xF2, 0xB8, 0x4B);
     private static readonly Color RiskyColor = Color.FromRgb(0xF2, 0x6D, 0x6D);
@@ -73,7 +73,7 @@ internal static class CardKit
             Background = CardBrush,
             BorderBrush = CardBorderBrush,
             BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(10),
+            CornerRadius = new CornerRadius(14),
             Padding = new Thickness(18, 14, 16, 12),
             Margin = new Thickness(0, 0, 14, 14),
             Child = content

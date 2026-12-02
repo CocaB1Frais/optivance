@@ -35,7 +35,7 @@ public sealed class MonitoringPage : UserControl
 
         var header = new DockPanel { Margin = new Thickness(0, 0, 0, 16) };
         var titles = new StackPanel();
-        titles.Children.Add(new TextBlock { Text = "Monitoring", FontSize = 22, FontWeight = FontWeights.SemiBold });
+        titles.Children.Add(new TextBlock { Text = "Monitoring", FontSize = 28, FontWeight = FontWeights.SemiBold });
         titles.Children.Add(new TextBlock { Text = "État du PC en direct, sans pilote ni service ; rien n’est enregistré sur le disque.", Foreground = muted, Margin = new Thickness(1, 3, 0, 0) });
         _widgetButton.Click += (_, _) =>
         {

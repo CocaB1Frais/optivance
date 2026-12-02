@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -59,7 +59,7 @@ public sealed class OptimizationPage : UserControl
 
         var header = new DockPanel { Margin = new Thickness(0, 0, 0, 16) };
         var titles = new StackPanel();
-        titles.Children.Add(new TextBlock { Text = "Optimisation", FontSize = 22, FontWeight = FontWeights.SemiBold });
+        titles.Children.Add(new TextBlock { Text = "Optimisation", FontSize = 28, FontWeight = FontWeights.SemiBold });
         titles.Children.Add(new TextBlock { Text = "Chaque réglage est sauvegardé avant modification et réversible. Les réglages risqués affichent leurs conséquences avant d’être appliqués.", Foreground = CardKit.Muted, Margin = new Thickness(1, 3, 0, 0), TextWrapping = TextWrapping.Wrap });
         var restoreAll = new Button { Content = "Tout restaurer", Style = (Style)Application.Current.FindResource("GhostButton"), VerticalAlignment = VerticalAlignment.Center, MinWidth = 130 };
         restoreAll.Click += async (_, _) => await RestoreAllAsync();

@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Optivance.Core;
@@ -33,7 +33,7 @@ public sealed class HistoryPage : UserControl
 
         var header = new DockPanel { Margin = new Thickness(0, 0, 0, 14) };
         var titles = new StackPanel();
-        titles.Children.Add(new TextBlock { Text = "Historique", FontSize = 22, FontWeight = FontWeights.SemiBold });
+        titles.Children.Add(new TextBlock { Text = "Historique", FontSize = 28, FontWeight = FontWeights.SemiBold });
         titles.Children.Add(new TextBlock { Text = "Toutes les actions réalisées avec OPTIVANCE : suppressions, nettoyages, modifications et paramètres.", Foreground = muted, Margin = new Thickness(1, 3, 0, 0) });
         var tools = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         foreach (var filter in Filters)

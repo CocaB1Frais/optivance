@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="OPTIVANCE" Height="820" Width="1360" MinHeight="620" MinWidth="980"
         Icon="pack://application:,,,/Assets/icon.png"
-        Background="#10131A" Foreground="#EDF2F8" WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Background="#0B0D10" Foreground="#E8EAED" WindowStartupLocation="CenterScreen" WindowState="Maximized"
         Closing="Window_Closing" StateChanged="Window_StateChanged">
   <WindowChrome.WindowChrome>
     <WindowChrome CaptionHeight="34" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
@@ -11,7 +11,7 @@
   <Window.Resources>
     <FontFamily x:Key="NavIconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
     <Style x:Key="NavButton" TargetType="Button">
-      <Setter Property="Foreground" Value="#B4BFCE" />
+      <Setter Property="Foreground" Value="#7D8590" />
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Cursor" Value="Hand" />
       <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -27,8 +27,8 @@
               </Grid>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#1D2430" /><Setter Property="Foreground" Value="#EDF2F8" /></Trigger>
-              <Trigger Property="Tag" Value="Selected"><Setter TargetName="Chrome" Property="Background" Value="#1C2E2A" /><Setter TargetName="Marker" Property="Visibility" Value="Visible" /><Setter Property="Foreground" Value="#EDF2F8" /></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#111418" /><Setter Property="Foreground" Value="#E8EAED" /></Trigger>
+              <Trigger Property="Tag" Value="Selected"><Setter TargetName="Chrome" Property="Background" Value="#161A1F" /><Setter Property="Foreground" Value="#E8EAED" /></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -37,7 +37,7 @@
     <Style x:Key="CaptionButton" TargetType="Button">
       <Setter Property="Width" Value="46" />
       <Setter Property="Height" Value="34" />
-      <Setter Property="Foreground" Value="#B4BFCE" />
+      <Setter Property="Foreground" Value="#7D8590" />
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="FocusVisualStyle" Value="{x:Null}" />
       <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
@@ -48,8 +48,8 @@
           <ControlTemplate TargetType="Button">
             <Border Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#232B38" /><Setter Property="Foreground" Value="#EDF2F8" /></Trigger>
-              <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#2C3646" /></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#1C2026" /><Setter Property="Foreground" Value="#E8EAED" /></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#252A31" /></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -85,12 +85,12 @@
         <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1" Width="10" Height="10" />
       </Button>
     </StackPanel>
-    <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Background="#12161E" BorderBrush="#222A36" BorderThickness="0,0,1,0">
+    <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Background="#0B0D10" BorderBrush="#1A1D22" BorderThickness="0,0,1,0">
       <DockPanel Margin="14,18,14,14">
-        <Image DockPanel.Dock="Top" Source="pack://application:,,,/Assets/logo.png" Height="38" HorizontalAlignment="Left" Margin="6,0,0,26"
+        <Image DockPanel.Dock="Top" Source="pack://application:,,,/Assets/logo.png" Height="30" HorizontalAlignment="Left" Margin="10,4,0,34"
                RenderOptions.BitmapScalingMode="HighQuality" />
         <StackPanel DockPanel.Dock="Bottom" Margin="6,0,0,0">
-          <TextBlock x:Name="VersionText" FontSize="10.5" Foreground="#6E7A8C" />
+          <TextBlock x:Name="VersionText" FontSize="10.5" Foreground="#5C636D" />
         </StackPanel>
         <StackPanel x:Name="Navigation">
           <Button Style="{StaticResource NavButton}" x:Name="StorageNavigation" Uid="Storage" Click="Navigation_Click">
@@ -115,9 +115,26 @@
       </DockPanel>
     </Border>
 
-    <ContentControl x:Name="PageHost" Grid.Row="1" Grid.Column="1" />
+    <DockPanel Grid.Row="1" Grid.Column="1">
+      <!-- Bandeau de mise à jour (Graphite) : visible quand une nouvelle version existe. -->
+      <Border x:Name="UpdateBanner" DockPanel.Dock="Top" Visibility="Collapsed" Margin="32,8,32,0" Padding="16,9,10,9" CornerRadius="12" Background="#111418" BorderBrush="#1C2026" BorderThickness="1">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button x:Name="UpdateLaterButton" Style="{StaticResource GhostButton}" Content="Plus tard" Click="UpdateLater_Click" Margin="8,0,0,0" />
+            <Button x:Name="UpdateNowButton" Style="{StaticResource AccentButton}" Content="Mettre à jour" Click="UpdateNow_Click" Margin="8,0,0,0" />
+          </StackPanel>
+          <Ellipse Width="7" Height="7" Fill="#6EE7B7" VerticalAlignment="Center" Margin="0,0,12,0" />
+          <TextBlock x:Name="UpdateTitle" VerticalAlignment="Center" FontWeight="SemiBold" />
+          <TextBlock x:Name="UpdateDetail" VerticalAlignment="Center" Foreground="{StaticResource MutedTextBrush}" Margin="12,0,0,0" TextTrimming="CharacterEllipsis" MaxWidth="520" />
+          <Border x:Name="UpdateProgressTrack" Height="3" CornerRadius="2" Background="#1C2026" Margin="16,0,16,0" VerticalAlignment="Center" Visibility="Collapsed">
+            <Border x:Name="UpdateProgressFill" HorizontalAlignment="Left" Width="0" CornerRadius="2" Background="#E8EAED" />
+          </Border>
+        </DockPanel>
+      </Border>
+      <ContentControl x:Name="PageHost" />
+    </DockPanel>
 
-    <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#12161E" BorderBrush="#222A36" BorderThickness="0,1,0,0">
+    <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#0B0D10" BorderBrush="#1A1D22" BorderThickness="0,1,0,0">
       <Grid Margin="18,0">
         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
         <TextBlock x:Name="GlobalStatus" Text="Prêt" VerticalAlignment="Center" FontSize="10.5" Foreground="{StaticResource MutedTextBrush}" TextTrimming="CharacterEllipsis" />

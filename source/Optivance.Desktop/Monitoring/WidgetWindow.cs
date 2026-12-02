@@ -36,8 +36,8 @@ public sealed class WidgetWindow : Window
         Title = "OPTIVANCE — widget";
         Content = new Border
         {
-            Background = new SolidColorBrush(Color.FromArgb(200, 14, 17, 24)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(120, 114, 224, 177)),
+            Background = new SolidColorBrush(Color.FromArgb(205, 11, 13, 16)),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(70, 110, 231, 183)),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(10),
             Padding = new Thickness(12, 8, 12, 8),

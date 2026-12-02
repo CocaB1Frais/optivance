@@ -27,7 +27,7 @@ public sealed class SettingsPage : UserControl
 
     private void Build()
     {
-        _content.Children.Add(new TextBlock { Text = "Paramètres", FontSize = 22, FontWeight = FontWeights.SemiBold });
+        _content.Children.Add(new TextBlock { Text = "Paramètres", FontSize = 28, FontWeight = FontWeights.SemiBold });
         _content.Children.Add(new TextBlock { Text = "Tout reste sur ce PC ; les changements sont appliqués et enregistrés immédiatement.", Foreground = Muted, Margin = new Thickness(1, 3, 0, 18) });
 
         var general = Section("Général");
@@ -152,7 +152,7 @@ public sealed class SettingsPage : UserControl
         grid.Children.Add(control);
         if (section.Children.Count > 0)
         {
-            section.Children.Add(new Border { Height = 1, Background = new SolidColorBrush(Color.FromRgb(0x22, 0x2A, 0x36)) });
+            section.Children.Add(new Border { Height = 1, Background = new SolidColorBrush(Color.FromRgb(0x1A, 0x1D, 0x22)) });
         }
         section.Children.Add(grid);
         return grid;

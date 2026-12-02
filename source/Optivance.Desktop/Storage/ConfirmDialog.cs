@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -42,8 +42,8 @@ internal static class ConfirmDialog
     private static Window Create(Window? owner, string title, string message, IReadOnlyList<(string Label, string Value)> details, out StackPanel buttons)
     {
         var stack = new StackPanel { Margin = new Thickness(24, 20, 24, 20) };
-        stack.Children.Add(new TextBlock { Text = title, FontSize = 17, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Foreground = Brush(0xEDF2F8) });
-        stack.Children.Add(new TextBlock { Text = message, Margin = new Thickness(0, 10, 0, 0), TextWrapping = TextWrapping.Wrap, Foreground = Brush(0xB8C2D0), FontSize = 12.5 });
+        stack.Children.Add(new TextBlock { Text = title, FontSize = 17, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Foreground = Brush(0xE8EAED) });
+        stack.Children.Add(new TextBlock { Text = message, Margin = new Thickness(0, 10, 0, 0), TextWrapping = TextWrapping.Wrap, Foreground = Brush(0xA7AEB8), FontSize = 12.5 });
         if (details.Count > 0)
         {
             var grid = new Grid { Margin = new Thickness(0, 14, 0, 0) };
@@ -52,15 +52,15 @@ internal static class ConfirmDialog
             for (var index = 0; index < details.Count; index++)
             {
                 grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-                var label = new TextBlock { Text = details[index].Label, Foreground = Brush(0x8794A8), Margin = new Thickness(0, 3, 16, 3), FontSize = 12 };
-                var value = new TextBlock { Text = details[index].Value, Foreground = Brush(0xEDF2F8), Margin = new Thickness(0, 3, 0, 3), TextWrapping = TextWrapping.Wrap, FontSize = 12 };
+                var label = new TextBlock { Text = details[index].Label, Foreground = Brush(0x7D8590), Margin = new Thickness(0, 3, 16, 3), FontSize = 12 };
+                var value = new TextBlock { Text = details[index].Value, Foreground = Brush(0xE8EAED), Margin = new Thickness(0, 3, 0, 3), TextWrapping = TextWrapping.Wrap, FontSize = 12 };
                 Grid.SetRow(label, index);
                 Grid.SetRow(value, index);
                 Grid.SetColumn(value, 1);
                 grid.Children.Add(label);
                 grid.Children.Add(value);
             }
-            stack.Children.Add(new Border { Child = grid, Background = Brush(0x141922), CornerRadius = new CornerRadius(8), Padding = new Thickness(14, 8, 14, 8), Margin = new Thickness(0, 12, 0, 0) });
+            stack.Children.Add(new Border { Child = grid, Background = Brush(0x0F1215), CornerRadius = new CornerRadius(8), Padding = new Thickness(14, 8, 14, 8), Margin = new Thickness(0, 12, 0, 0) });
         }
         buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };
         stack.Children.Add(buttons);
@@ -69,7 +69,7 @@ internal static class ConfirmDialog
         {
             Owner = owner,
             Title = title,
-            Content = new Border { Child = stack, Background = Brush(0x1A1F2A), BorderBrush = Brush(0x34404F), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12) },
+            Content = new Border { Child = stack, Background = Brush(0x111418), BorderBrush = Brush(0x2A2F36), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12) },
             WindowStyle = WindowStyle.None,
             AllowsTransparency = true,
             Background = Brushes.Transparent,
@@ -91,17 +91,19 @@ internal static class ConfirmDialog
 
     private static Button MakeButton(string text, bool primary, bool danger)
     {
-        var background = danger ? 0xC8443C : primary ? 0x2E765C : 0x262E3B;
+        var background = danger ? 0xC8443C : primary ? 0xE8EAED : 0x1C2026;
         var button = new Button
         {
+            // Bouton principal Graphite (blanc, texte noir) : style dont le survol reste lisible.
+            Style = primary && !danger ? (Style)Application.Current.FindResource("AccentButton") : null,
             Content = text,
             MinWidth = 110,
             Height = 34,
             Margin = new Thickness(10, 0, 0, 0),
             Padding = new Thickness(16, 0, 16, 0),
-            Foreground = Brush(0xF4F7FB),
+            Foreground = Brush(primary && !danger ? 0x0B0D10 : 0xF4F7FB),
             Background = Brush(background),
-            BorderBrush = Brush(danger ? 0xE0675F : primary ? 0x72E0B1 : 0x3A4658),
+            BorderBrush = Brush(danger ? 0xE0675F : primary ? 0xE8EAED : 0x2A2F36),
             Cursor = Cursors.Hand
         };
         return button;

@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -428,7 +428,7 @@ public partial class StoragePage : UserControl
             return DirectoryColor;
         }
         var color = _extensionColors[extension];
-        return _extensionFilter is { } filter && filter != extension ? Blend(color, 0x20242C, 0.82) : color;
+        return _extensionFilter is { } filter && filter != extension ? Blend(color, 0x15181D, 0.82) : color;
     }
 
     private static int Blend(int rgb, int with, double amount)
